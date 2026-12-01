@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Pranav Kanuparthi</title>
+<meta name="description" content="Contact Pranav Kanuparthi about machine learning, robotics, and engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="canonical" href="https://pranavkanuparthi.com/contact/">
+</head>
+<body>
+
+<!-- NAV -->
+<nav aria-label="Main navigation">
+<a href="/" class="nav-logo">PK_</a>
+<ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/work/">Work</a></li><li><a href="/blog/">Journal</a></li><li><a href="/research/">Research</a></li><li><a href="/about/">About</a></li><li><a href="/contact/" aria-current="page">Contact</a></li></ul>
+<div class="nav-right"><a href="https://drive.google.com/file/d/1uS7PuvZ6ZcvtGFDEi8jyIaxUTA9T_DV6/view" target="_blank" rel="noopener noreferrer" class="nav-resume">Resume ↗</a><button class="nav-hamburger" id="hamburger" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button></div></nav>
+<nav class="nav-drawer" id="navDrawer" aria-label="Mobile navigation"><a href="/" onclick="closeDrawer()">Home</a><a href="/work/" onclick="closeDrawer()">Work</a><a href="/blog/" onclick="closeDrawer()">Journal</a><a href="/research/" onclick="closeDrawer()">Research</a><a href="/about/" onclick="closeDrawer()">About</a><a href="/contact/" aria-current="page" onclick="closeDrawer()">Contact</a><a href="https://drive.google.com/file/d/1uS7PuvZ6ZcvtGFDEi8jyIaxUTA9T_DV6/view" target="_blank" rel="noopener noreferrer">Resume ↗</a></nav>
+<!-- HERO -->
+<section id="hero" class="subpage-hero"><div class="hero-label">Contact</div><h1 class="hero-name">Get in touch.</h1><p class="hero-desc">For project questions, technical discussions, and professional conversations, email and LinkedIn are the easiest ways to reach me.</p></section><hr class="divider"><section id="contact">
+  <div class="section-inner">
+    <div class="contact-inner">
+      <div>
+        <div class="section-label" data-num="00">Let's Talk</div>
+        <h2 class="contact-heading">Get in<br><em>touch.</em></h2>
+        <p class="contact-desc">I welcome conversations about machine learning, sensing systems, robotics, and technical leadership. Email or LinkedIn is the easiest way to reach me.</p>
+        <a href="#" data-email class="btn-primary">Email Me</a>
+      </div>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/pranavkanuparthi/" target="_blank" class="contact-link">
+          <span class="contact-link-label">LinkedIn</span>
+          <span class="contact-link-value">pranavkanuparthi</span>
+          <span class="contact-link-arrow">↗</span>
+        </a>
+        <a href="https://github.com/prnvk05" target="_blank" class="contact-link">
+          <span class="contact-link-label">GitHub</span>
+          <span class="contact-link-value">prnvk05</span>
+          <span class="contact-link-arrow">↗</span>
+        </a>
+        <a href="https://drive.google.com/file/d/1uS7PuvZ6ZcvtGFDEi8jyIaxUTA9T_DV6/view" target="_blank" class="contact-link">
+          <span class="contact-link-label">Resume</span>
+          <span class="contact-link-value">Download PDF</span>
+          <span class="contact-link-arrow">↗</span>
+        </a>
+        <a href="https://brighttalk.com/webcast/17792/598483" target="_blank" class="contact-link">
+          <span class="contact-link-label">ARM DevSummit Talk</span>
+          <span class="contact-link-value">Watch Presentation</span>
+          <span class="contact-link-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- CUSTOM CURSOR -->
+<div id="cursor">
+  <div class="cursor-cross"></div>
+  <span class="cursor-coords" id="cursorCoords">0, 0</span>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">© 2026 Pranav Kanuparthi · Pittsburgh, PA</span>
+  <span class="footer-mark">Machine Learning Engineer · Tech Lead</span>
+</footer>
+
+<script>
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const navDrawer = document.getElementById('navDrawer');
+  hamburger.addEventListener('click', () => {
+    const open = navDrawer.classList.toggle('open');
+    hamburger.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+  });
+  function closeDrawer() {
+    navDrawer.classList.remove('open');
+    hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+  }
+  document.addEventListener('click', (e) => {
+    if (!hamburger.contains(e.target) && !navDrawer.contains(e.target)) closeDrawer();
+  });
+
+  // Email obfuscation
+  const _eu = 'pranavkanuparthi', _ed = 'gmail.com';
+  document.querySelectorAll('[data-email]').forEach(el => {
+    el.href = 'mailto:' + _eu + '@' + _ed;
+  });
+
+  // Scroll fade-up animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--amber)' : '';
+    });
+  });
+
+  // Custom cursor
+  const cursorEl = document.getElementById('cursor');
+  const coordsEl = document.getElementById('cursorCoords');
+  document.addEventListener('mousemove', (e) => {
+    cursorEl.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+    coordsEl.textContent = e.clientX + ', ' + e.clientY;
+    cursorEl.classList.add('active');
+  });
+</script>
+</body>
+</html>

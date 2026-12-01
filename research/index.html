@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research &amp; Publications — Pranav Kanuparthi</title>
+<meta name="description" content="Patents, publications, and engineering talks by Pranav Kanuparthi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="canonical" href="https://pranavkanuparthi.com/research/">
+</head>
+<body>
+
+<!-- NAV -->
+<nav aria-label="Main navigation">
+<a href="/" class="nav-logo">PK_</a>
+<ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/work/">Work</a></li><li><a href="/blog/">Journal</a></li><li><a href="/research/" aria-current="page">Research</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul>
+<div class="nav-right"><a href="https://drive.google.com/file/d/1uS7PuvZ6ZcvtGFDEi8jyIaxUTA9T_DV6/view" target="_blank" rel="noopener noreferrer" class="nav-resume">Resume ↗</a><button class="nav-hamburger" id="hamburger" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button></div></nav>
+<nav class="nav-drawer" id="navDrawer" aria-label="Mobile navigation"><a href="/" onclick="closeDrawer()">Home</a><a href="/work/" onclick="closeDrawer()">Work</a><a href="/blog/" onclick="closeDrawer()">Journal</a><a href="/research/" aria-current="page" onclick="closeDrawer()">Research</a><a href="/about/" onclick="closeDrawer()">About</a><a href="/contact/" onclick="closeDrawer()">Contact</a><a href="https://drive.google.com/file/d/1uS7PuvZ6ZcvtGFDEi8jyIaxUTA9T_DV6/view" target="_blank" rel="noopener noreferrer">Resume ↗</a></nav>
+<!-- HERO -->
+<section id="hero" class="subpage-hero"><div class="hero-label">Patents · Publications · Talks</div><h1 class="hero-name">Research.</h1><p class="hero-desc">A record of patents, publications, and technical presentations related to sensor systems and machine learning.</p></section><hr class="divider"><section id="patents">
+  <div class="section-inner">
+    <div class="section-label" data-num="00">Intellectual Property</div>
+    <h2 class="section-title">Patents &amp; Publications</h2>
+    <div class="patents-layout">
+      <div class="patents-count">
+        <div class="patents-big-num">5</div>
+        <div class="patents-sub">Patents Filed</div>
+        <div class="patents-granted-label">3 Granted</div>
+        <div class="patents-pending-label">2 Pending</div>
+      </div>
+      <div class="patent-list">
+
+        <div class="patent-item">
+          <span class="patent-status granted">Granted</span>
+          <div>
+            <div class="patent-title">System and non-intrusive method for exercise posture detection</div>
+            <div class="patent-num">US 20200254299 A1 · IN 201941005350</div>
+          </div>
+        </div>
+
+        <div class="patent-item">
+          <span class="patent-status granted">Granted</span>
+          <div>
+            <div class="patent-title">System and method to monitor an exercise posture of at least one user</div>
+            <div class="patent-num">IN 201841006784 · WO 2019162743A1</div>
+          </div>
+        </div>
+
+        <div class="patent-item">
+          <span class="patent-status granted">Granted</span>
+          <div>
+            <div class="patent-title">A flexible substrate and a method thereof</div>
+            <div class="patent-num">IN 201841006773 · WO 2019162742A1</div>
+          </div>
+        </div>
+
+        <div class="patent-item">
+          <span class="patent-status pending">Pending</span>
+          <div>
+            <div class="patent-title">System and method for performance evaluation of an exercise performed by a user</div>
+            <div class="patent-num">IN 202041000701</div>
+          </div>
+        </div>
+
+        <div class="patent-item">
+          <span class="patent-status pending">Pending</span>
+          <div>
+            <div class="patent-title">Real-time offside offense determination system and a method thereof</div>
+            <div class="patent-num">IN 201841046250</div>
+          </div>
+        </div>
+
+        <div class="patent-item talk-row">
+          <span class="patent-status talk">Talk</span>
+          <div>
+            <div class="patent-title">Embedded ML for Industrial IoT Applications, ARM DevSummit 2024</div>
+            <div class="patent-num"><a href="https://brighttalk.com/webcast/17792/598483" target="_blank">↗ Watch presentation</a></div>
+          </div>
+        </div>
+
+        <div class="patent-item">
+          <span class="patent-status paper">Paper</span>
+          <div>
+            <div class="patent-title">The Changing Nature of Human Adjudication</div>
+            <div class="patent-num">ITSMTGPD 2019 · IEEE Technology and Society Magazine</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+<!-- CUSTOM CURSOR -->
+<div id="cursor">
+  <div class="cursor-cross"></div>
+  <span class="cursor-coords" id="cursorCoords">0, 0</span>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">© 2026 Pranav Kanuparthi · Pittsburgh, PA</span>
+  <span class="footer-mark">Machine Learning Engineer · Tech Lead</span>
+</footer>
+
+<script>
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const navDrawer = document.getElementById('navDrawer');
+  hamburger.addEventListener('click', () => {
+    const open = navDrawer.classList.toggle('open');
+    hamburger.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+  });
+  function closeDrawer() {
+    navDrawer.classList.remove('open');
+    hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+  }
+  document.addEventListener('click', (e) => {
+    if (!hamburger.contains(e.target) && !navDrawer.contains(e.target)) closeDrawer();
+  });
+
+  // Email obfuscation
+  const _eu = 'pranavkanuparthi', _ed = 'gmail.com';
+  document.querySelectorAll('[data-email]').forEach(el => {
+    el.href = 'mailto:' + _eu + '@' + _ed;
+  });
+
+  // Scroll fade-up animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--amber)' : '';
+    });
+  });
+
+  // Custom cursor
+  const cursorEl = document.getElementById('cursor');
+  const coordsEl = document.getElementById('cursorCoords');
+  document.addEventListener('mousemove', (e) => {
+    cursorEl.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+    coordsEl.textContent = e.clientX + ', ' + e.clientY;
+    cursorEl.classList.add('active');
+  });
+</script>
+</body>
+</html>
