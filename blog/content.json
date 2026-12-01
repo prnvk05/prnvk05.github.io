@@ -2,81 +2,81 @@
   "articles": [
     {
       "slug": "designing-a-modular-rov",
-      "title": "Designing a modular, 3D-printable ROV",
+      "title": "Designing a modular 3D-printed ROV",
       "category": "Mechanical design",
-      "summary": "How a finite printer envelope shaped Stingray’s wing and chassis architecture.",
+      "summary": "How the Bambu Lab A1 build volume shapes the ROV's wing, body, and assembly.",
       "sections": [
         [
-          "The design constraint",
-          "Stingray is a stingray-inspired underwater robot concept. The first prototype is intended to be printable on my Bambu Lab A1, which has a 256 × 256 × 256 mm build volume. Full-size body and wing geometry must therefore be split into manageable segments."
+          "Printer constraints",
+          "The first Stingray prototype is being designed around my Bambu Lab A1's 256 × 256 × 256 mm build volume. Larger wing and body sections need to be divided into parts that the printer can produce."
         ],
         [
-          "Designing for assembly",
-          "The mechanical plan uses built-in attachment features to avoid post-print drilling, separate upper and lower body sections, and dedicated space for electronics. A previously generated parts manifest records candidate pieces inside the printer envelope. A bounding-box check is not evidence of slicer fit, joint strength or assembly accuracy."
+          "Assembly approach",
+          "I'm designing separate body and wing components with integrated attachment features so the parts can be joined without drilling. The layout also needs room for the control hardware and wiring. The current parts plan fits the nominal print envelope, but joint tolerances and assembly fit still need physical checks."
         ],
         [
-          "What comes next",
-          "I will measure representative joints and verify fit before committing to full-size assemblies. Mechanical design, buoyancy, sealing and structural verification remain separate milestones."
+          "Next tests",
+          "I'll print small joint samples, measure the fit, and check the full assemblies before proceeding. Buoyancy, sealing, and structural performance are separate tests."
         ]
       ]
     },
     {
       "slug": "material-selection",
-      "title": "PETG, PETG-CF and the reality of prototyping",
+      "title": "PETG and PETG-CF: early printing results",
       "category": "Manufacturing",
-      "summary": "Material selection is a trade-off between repeatability, print quality and eventual performance.",
+      "summary": "What the early wing prints show about material handling, supports, and repeatability.",
       "sections": [
         [
-          "A practical baseline",
-          "I initially explored carbon-fiber-filled PETG, using a 0.6 mm hardened-steel nozzle as the current printer baseline. Earlier experiments with PETG-CF produced stringing and quality issues. Regular PETG gave better qualitative results and became the practical prototype material."
+          "Starting with PETG",
+          "I first tried PETG-CF with a 0.6 mm hardened-steel nozzle. Those early prints had stringing and surface defects, while regular PETG gave cleaner results. Regular PETG became the initial prototyping material."
         ],
         [
-          "A new failure mode",
-          "The November wing-print failures were in regular PETG. The photographs show defects concentrated around supported features; the cause is still under investigation. This matters because changing filament alone does not establish a reliable manufacturing process."
+          "Failures and improvements",
+          "Later regular-PETG wing prints failed around supported edges. After repeated failures, I began cleaning the build plate with soap and bought a filament dryer. A November 30 photo also shows PETG-CF wing sections with visibly better surface finish, although the conditions behind the improvement are not documented well enough to identify a cause."
         ],
         [
-          "A measured approach",
-          "Future trials will preserve the slicer profile, orientation, filament, support geometry, print time, waste and dimensions. Small coupons can isolate variables before repeating a much larger print. No material has yet been validated for the intended underwater application."
+          "A repeatable comparison",
+          "I'll keep the nozzle profile, filament condition, print orientation, supports, print time, and dimensions in each test record. Small test pieces will help compare variables before committing to full wing prints. Neither material is validated for underwater use yet."
         ]
       ]
     },
     {
       "slug": "electronics-architecture",
-      "title": "Planning the onboard electronics",
+      "title": "Planning Stingray's onboard electronics",
       "category": "Electronics",
-      "summary": "A proposed Raspberry Pi and Blue Robotics control architecture under a prototype budget.",
+      "summary": "Initial compute and control choices, packaging needs, and the approximate $800 budget target.",
       "sections": [
         [
-          "Architecture",
-          "The intended architecture uses a Raspberry Pi as the onboard computer and a Blue Robotics controller. The control and compute hardware must fit within the mechanical design, along with power electronics, wiring and protected enclosures."
+          "Proposed setup",
+          "The plan is to use a Raspberry Pi for onboard computing and a Blue Robotics controller in the control stack. The enclosure will also need room for power distribution, wiring, and connectors."
         ],
         [
-          "Budget and trade-offs",
-          "I set an approximate $800 prototype budget during the initial electronics planning. That is a target, not a documented purchase total. It will guide the bill of materials and prioritization of essential functions."
+          "Budget and packaging",
+          "The initial prototype budget target is about $800. That is a planning target, not a confirmed total. Component dimensions, power requirements, and the mechanical layout will determine what is feasible."
         ],
         [
-          "Verification gates",
-          "Exact component models, wiring, enclosure geometry, power budget and propulsion configuration still need confirmation. Bench and leak testing must precede any powered underwater trials."
+          "Before integration",
+          "I still need to settle exact parts, wiring, power requirements, and the propulsion layout. Bench tests and enclosure leak tests will come before powered water trials."
         ]
       ]
     },
     {
       "slug": "marine-cleanup-mission",
-      "title": "Prototype first: an underwater robot for marine cleanup",
+      "title": "The proposed marine-cleanup use case",
       "category": "Project direction",
-      "summary": "The environmental purpose behind Stingray and the path from prototype to a potential cleanup service.",
+      "summary": "Why I'm exploring an underwater robot and what the first prototype needs to demonstrate.",
       "sections": [
         [
-          "Mission",
-          "Stingray begins with a simple ambition: develop robotic tools that can contribute to a cleaner marine environment. An eventual service model, rather than selling robots, is the direction I am exploring."
+          "The idea",
+          "I'm exploring an underwater robot that could eventually support marine-debris collection. One possible direction is to offer cleanup as a service rather than sell robots."
         ],
         [
-          "Prototype before business",
-          "The immediate goal is to build and test a functioning prototype. A capable vehicle, a safe deployment method and a measurable debris-recovery task must come before any commercial claims."
+          "What comes first",
+          "The immediate focus is a working prototype: a vehicle that can be assembled, controlled, and tested safely. A cleanup use case will need a defined target, a workable recovery method, and measurable results."
         ],
         [
-          "Longer-term exploration",
-          "A separate ocean-exploration submersible is a longer-term idea. For now, the engineering journal will record experiments, successes, setbacks and decisions as the prototype develops."
+          "Longer term",
+          "Ocean exploration is another interest, but it's separate from the current prototype. For now, I'll document mechanical work, electronics decisions, testing, and failures as they happen."
         ]
       ]
     }
@@ -85,136 +85,136 @@
     {
       "slug": "2026-09-11-mechanical-design",
       "date": "2026-09-11",
-      "title": "Mechanical design constraints",
+      "title": "Setting the mechanical design constraints",
       "category": "Mechanical design",
       "status": "Design",
-      "summary": "Established the printer envelope, modular joints and electronics packaging requirements.",
+      "summary": "Defined printable part sizes, integrated joints, and space for electronics.",
       "sections": [
         [
-          "Activity",
-          "Defined the design constraint of 256 × 256 × 256 mm for every printable part. Requested modular segmentation, built-in fasteners instead of drilling, and room for electronics."
+          "Decision",
+          "All printed parts must fit within the Bambu Lab A1's 256 × 256 × 256 mm build volume. The design calls for modular body and wing sections, built-in fasteners, and room for electronics."
         ],
         [
-          "Result",
-          "The project has a manufacturing and assembly direction; tolerances, joint strength and service access remain unverified."
+          "Current state",
+          "The mechanical layout has a direction, but joint tolerances, fit, and strength have not been verified."
         ],
         [
-          "Next",
-          "Print representative joint geometry and check fit against the actual electronics dimensions."
+          "Next test",
+          "Print representative joint sections and check their fit against the hardware dimensions."
         ]
       ]
     },
     {
       "slug": "2026-09-15-electronics-budget",
       "date": "2026-09-15",
-      "title": "Electronics and budget scope",
+      "title": "Scoping the electronics and budget",
       "category": "Electronics",
       "status": "Planning",
-      "summary": "Set a lower-cost prototype target and identified the intended control stack.",
+      "summary": "Set an approximate $800 prototype target and identified initial compute and control hardware.",
       "sections": [
         [
-          "Activity",
-          "Requested a purchase list and technical specification for a lower-cost prototype."
+          "Planning",
+          "I outlined the electronics needs for a lower-cost prototype and started a parts and specification list."
         ],
         [
-          "Result",
-          "A target of approximately $800 was accepted; Raspberry Pi and Blue Robotics represent the intended architecture. Purchases and exact models are unconfirmed."
+          "Current direction",
+          "The working budget target is approximately $800, with a Raspberry Pi and a Blue Robotics controller in the proposed setup. Exact models and purchases are not confirmed."
         ],
         [
-          "Next",
-          "Resolve component part numbers, actual costs, dimensions, wiring and power requirements."
+          "Next step",
+          "Confirm component choices, prices, dimensions, wiring, and power requirements."
         ]
       ]
     },
     {
       "slug": "2026-09-21-mission",
       "date": "2026-09-21",
-      "title": "A mission for marine cleanup",
+      "title": "Defining a marine-cleanup use case",
       "category": "Project direction",
       "status": "Decision",
-      "summary": "Opted for prototype-first development with a potential service-led cleanup mission.",
+      "summary": "Explored debris collection as a possible service built around an underwater robot.",
       "sections": [
         [
-          "Activity",
-          "Considered using Stingray for ocean debris collection as a service, not robot sales."
+          "Idea",
+          "I'm exploring whether an underwater robot could support marine-debris collection as a service rather than as a product for sale."
         ],
         [
-          "Result",
-          "The initial objective is to prototype for environmental benefit. A separate underwater exploration vehicle remains a future direction."
+          "Current priority",
+          "The first step is a functioning prototype. Ocean exploration remains a separate longer-term interest."
         ],
         [
-          "Next",
-          "Define a narrow first operational use case and measurable acceptance criteria."
+          "Next step",
+          "Choose one narrow debris-recovery scenario and define what a useful test would measure."
         ]
       ]
     },
     {
       "slug": "2026-11-17-filament-experience",
       "date": "2026-11-17",
-      "title": "PETG-CF versus regular PETG",
+      "title": "PETG-CF and PETG: early print observations",
       "category": "Manufacturing",
       "status": "Observation",
-      "summary": "Retrospective: earlier PETG-CF trials showed stringing and quality problems; regular PETG performed better.",
+      "summary": "Earlier PETG-CF prints had stringing; regular PETG initially produced cleaner results.",
       "sections": [
         [
-          "Activity",
-          "Retrospective manufacturing note; the exact dates of the original prints are not recorded."
+          "Earlier trials",
+          "This is a retrospective note. I did not record the exact dates of the original prints."
         ],
         [
-          "Observation",
-          "Carbon-fiber-filled PETG had qualitative printing issues, including stringing. Regular PETG performed better in earlier attempts. A 0.6 mm hardened-steel nozzle is installed as the current baseline."
+          "What I saw",
+          "The PETG-CF prints showed stringing and surface-quality problems. Regular PETG initially printed more cleanly. My current printer setup uses a 0.6 mm hardened-steel nozzle."
         ],
         [
-          "Next",
-          "Record the actual printing profiles, filament preparation, geometry, photos and internally consistent test results."
+          "Next test",
+          "Record the filament condition, slicer profile, orientation, and photos for a controlled comparison."
         ]
       ]
     },
     {
       "slug": "2026-11-17-composite-molds",
       "date": "2026-11-17",
-      "title": "Considering composite fabrication",
+      "title": "Considering fiberglass and carbon-fiber molds",
       "category": "Mechanical design",
       "status": "Exploration",
-      "summary": "Investigating molds for fiberglass or carbon-fiber parts as an alternative manufacturing approach.",
+      "summary": "Comparing molded composite parts with printed components for future ROV revisions.",
       "sections": [
         [
-          "Activity",
-          "Retrospective note on considering a mold-based approach for producing composite parts."
+          "Idea",
+          "I considered producing some future body or fairing components with fiberglass or carbon fiber using a mold."
         ],
         [
-          "Result",
-          "Fiberglass and carbon fiber are options for evaluation; no manufacturing change has been approved or validated."
+          "Current state",
+          "This is an option under consideration, not a change to the prototype's manufacturing process."
         ],
         [
-          "Next",
-          "Compare a representative fairing by print-based and mold-based approaches, assessing surface finish, cost, structure and sealing."
+          "Next comparison",
+          "Compare one representative shape by print and mold methods, including finish, cost, strength, and sealing requirements."
         ]
       ]
     },
     {
       "slug": "2026-11-18-petg-wing-failure",
       "date": "2026-11-18",
-      "title": "Failed prints: PETG wing segment",
+      "title": "PETG wing print failure: supports and overhangs",
       "category": "Manufacturing",
       "status": "Failed",
-      "summary": "Photographic evidence of a rejected regular-PETG wing print, with defects concentrated around supported features.",
+      "summary": "A rejected regular-PETG wing print shows defects near supported geometry.",
       "sections": [
         [
-          "Activity",
-          "Documented rejected Stingray wing-segment prints in regular PETG. The date is the date of this log; exact print dates and slicer profiles are not yet confirmed."
+          "Print record",
+          "I documented rejected wing-segment prints made in regular PETG. I don't yet have the exact print dates or slicer profiles for these attempts."
         ],
         [
-          "Observations",
-          "A mostly formed panel with mounting tabs is visible, alongside a rough supported edge, loose filament and incomplete-looking local geometry. Several tree-support branches are detached, but the photographs cannot establish whether they broke during printing or afterward."
+          "What the photos show",
+          "The panel is mostly formed, but one supported edge is rough, with loose filament and local geometry defects. Some tree supports are detached. The photos don't show whether those supports failed during printing or were removed afterward."
         ],
         [
-          "Working hypothesis",
-          "The support and overhang region is the first area to investigate. Support contact, motion, bridging or extrusion may be involved; none is confirmed. This regular-PETG failure is distinct from earlier PETG-CF print-quality issues."
+          "Possible causes",
+          "Support contact, bridging, extrusion, or movement around the overhang could have contributed. The photos alone don't identify the cause. This failure is separate from the earlier PETG-CF stringing issues."
         ],
         [
-          "Decision and next experiment",
-          "Reject the affected parts for assembly. Capture the exact segment identifier, nozzle, orientation and slicer settings. Test representative wing geometry with one variable changed at a time, and record print time, material waste and dimensional results."
+          "Next test",
+          "I'll record the part ID, print orientation, support settings, and nozzle profile, then test a smaller section with one variable changed at a time. The affected parts won't be used for assembly."
         ]
       ],
       "photos": [
@@ -233,26 +233,26 @@
     {
       "slug": "2026-11-21-spaghetti-failure-print-preparation",
       "date": "2026-11-21",
-      "title": "Recurring print failures: refining print preparation",
+      "title": "Repeated print failures and preparation changes",
       "category": "Manufacturing",
       "status": "Failed",
-      "summary": "Repeated spaghetti failures prompted a new build-plate cleaning routine and the purchase of a spool dryer.",
+      "summary": "After several failed prints, I started washing the build plate and purchased a spool dryer.",
       "sections": [
         [
-          "Activity",
-          "After multiple unsuccessful Stingray prints like the one photographed here, I started washing the build plate with soap before each print and purchased a spool dryer to improve print quality."
+          "What changed",
+          "After several failed Stingray prints, I began cleaning the build plate with soap before each print and bought a filament dryer."
         ],
         [
-          "Observations",
-          "The photograph shows one example of a recurring failure: a partly formed white curved component beside a large mass of loose extruded filament, commonly described as a spaghetti failure. The exact failure count, component, material, settings and layer at failure are not yet recorded."
+          "What I observed",
+          "The photographed attempt left a partly formed curved component next to a large tangle of extruded filament. I haven't recorded the exact failure layer, print settings, or number of failed attempts."
         ],
         [
-          "Process improvements",
-          "Routine plate cleaning and the purchase of a spool dryer followed the repeated failures. The dryer’s settings, use and effectiveness have not yet been established. Neither corrective action has yet been validated by documented successful repeat prints."
+          "Possible causes",
+          "The printer appears to have continued extruding after the part or its supports lost stability. Bed adhesion, supports, and filament condition are possible factors, but the root cause isn't confirmed."
         ],
         [
-          "Working hypothesis and next experiment",
-          "The failure is consistent with extrusion continuing after loss of part or support stability. Bed adhesion, support failure and filament condition are possible factors, not confirmed causes. Record the exact part and material, first-layer result, drying conditions and failure layer. Repeat a representative test while changing one variable at a time."
+          "Next test",
+          "I'll log the first layer, filament drying conditions, print orientation, and failure layer. A repeated print will help show whether the preparation changes actually improve reliability."
         ]
       ],
       "photos": [
@@ -266,26 +266,26 @@
     {
       "slug": "2026-11-30-petg-cf-wing-print-improvements",
       "date": "2026-11-30",
-      "title": "Improved PETG-CF wing print quality",
+      "title": "PETG-CF wing prints: better surface finish",
       "category": "Manufacturing",
       "status": "Improvement",
-      "summary": "A new photograph shows noticeably smoother PETG-CF wing surfaces, while a rougher panel remains a useful comparison.",
+      "summary": "New photos show two relatively smooth wing sections and one rougher section for comparison.",
       "sections": [
         [
-          "Activity",
-          "Photographed three dark PETG-CF wing sections for the Stingray prototype. This update follows earlier unsuccessful prints and subsequent changes to print preparation: washing the build plate with soap before each print and purchasing a spool dryer. The exact dates and slicer settings of these three prints have not been provided."
+          "Print update",
+          "I photographed three PETG-CF wing sections after earlier print failures. I had since started cleaning the build plate with soap and purchased a spool dryer, but I haven't recorded exactly which settings or preparation steps were used for these particular prints."
         ],
         [
-          "Visual observations",
-          "The two upper panels show relatively uniform, clean surface finishes with clearly defined mounting tabs. The lower panel has prominent diagonal surface texture, a rougher edge and localized irregularities. The visible result is an improvement over the previously documented failures, but the three pieces have not been established as a controlled side-by-side material or settings experiment."
+          "What improved",
+          "The two upper sections in the photo have relatively even surfaces and clear mounting features. The lower section shows more visible texture and roughness. The result looks better than the earlier failed parts, but it isn't a controlled settings comparison."
         ],
         [
-          "What is not established",
-          "The photograph cannot confirm which print was made when, whether the spool dryer was used, or whether drying, plate cleaning, orientation, supports or other slicer changes caused the improved finish. Dimensional fit, joint strength, watertightness and underwater suitability have not been tested."
+          "What remains unknown",
+          "I can't yet attribute the improvement to drying, plate cleaning, supports, orientation, or other changes. Fit, layer bonding, watertightness, and underwater suitability are untested."
         ],
         [
-          "Next experiment",
-          "Record filament brand and drying conditions, the 0.6 mm nozzle profile actually used, bed and nozzle temperatures, orientation, support parameters and print time for each wing segment. Check mounting-hole dimensions and mating fit, inspect layer bonding, and repeat the cleaner result before treating it as a validated print process."
+          "Next test",
+          "I'll document filament preparation, nozzle and bed temperatures, orientation, support settings, and print time for each section. Then I'll measure the mounting features and repeat the cleaner print to check consistency."
         ]
       ],
       "photos": [
