@@ -1060,3 +1060,38 @@ body{-webkit-user-select:text;user-select:text}
 @media(max-width:900px){#hero.subpage-hero{padding:7rem 1.5rem 3rem}.feature-grid,.home-about,.home-research,.work-case{grid-template-columns:1fr;gap:1.5rem}.journal-entry{grid-template-columns:100px 1fr 1.3rem;gap:.75rem}}
 @media(max-width:580px){.details-grid{grid-template-columns:1fr}.journal-entry{grid-template-columns:1fr 1.2rem}.journal-date{grid-column:1 / -1}#hero.home-hero{min-height:75vh}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade-up{opacity:1;transform:none}}
+
+
+/* Outside work: editorial photo and GIF gallery */
+.interest-editorial{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.25rem 1.75rem}
+.interest-story{min-width:0;border-top:1px solid rgba(0,0,0,.13);padding-top:1.2rem}
+.interest-story--wide{grid-column:1/-1}
+.interest-story-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin-bottom:1.35rem}
+.interest-index{font:.69rem/1.6 var(--font-mono);color:var(--blue);letter-spacing:.09em;text-transform:uppercase;margin:0 0 .55rem}
+.interest-story h3{font:800 clamp(1.65rem,3vw,2.6rem)/1.1 var(--font-display);letter-spacing:-.02em;margin:0}
+.interest-description{font:.9rem/1.7 var(--font-body);font-weight:300;color:var(--light);max-width:360px;margin:0}
+.interest-media-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+.interest-media-single{max-width:100%}
+.interest-media{min-width:0;margin:0}
+.interest-media-link{position:relative;display:block;overflow:hidden;background:var(--dark3);border:1px solid rgba(0,0,0,.08);aspect-ratio:4/5}
+.interest-media-link img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .35s ease}
+.interest-media-link:hover img{transform:scale(1.025)}
+.interest-media-link:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.interest-media figcaption{font:.68rem/1.6 var(--font-mono);color:var(--muted);padding-top:.55rem}
+.interest-media-pair--compact{gap:.55rem}
+.interest-media-pair--compact .interest-media-link{aspect-ratio:3/4}
+.interest-media--rider .interest-media-link img{object-position:34% center}
+.media-expand{position:absolute;right:.65rem;top:.65rem;display:grid;place-items:center;width:1.8rem;height:1.8rem;background:rgba(245,242,237,.9);color:var(--white);font:1rem var(--font-mono);opacity:0;transition:opacity .2s}
+.interest-media-link:hover .media-expand,.interest-media-link:focus-visible .media-expand{opacity:1}
+.interest-endnote{border-top:1px solid rgba(0,0,0,.13);padding-top:1.25rem;margin-top:3rem;color:var(--muted);font:.78rem/1.8 var(--font-mono)}
+.interest-home-strip{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;height:170px;margin-top:2.1rem;text-decoration:none;overflow:hidden}
+.interest-home-strip img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.86);transition:transform .3s}
+.interest-home-strip:hover img{transform:scale(1.02)}
+.interest-home-strip span{position:absolute;left:0;bottom:0;padding:.45rem .8rem;color:white;background:rgba(17,17,17,.83);font:.68rem/1.5 var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.interest-lightbox{position:fixed;inset:0;max-height:94vh;max-width:min(94vw,1100px);padding:2.2rem 1rem 1rem;border:0;background:var(--black);box-shadow:0 12px 50px rgba(0,0,0,.35)}
+.interest-lightbox::backdrop{background:rgba(0,0,0,.86)}
+.interest-lightbox-image{display:block;max-width:100%;max-height:calc(94vh - 4rem);width:auto;height:auto;object-fit:contain;margin:auto}
+.interest-lightbox-close{position:absolute;right:.5rem;top:.4rem;background:var(--black);color:var(--white);border:1px solid var(--mid);font:.73rem var(--font-mono);padding:.35rem .6rem;cursor:pointer}
+@media(max-width:800px){.interest-editorial{grid-template-columns:1fr;gap:2.2rem}.interest-story--wide{grid-column:auto}.interest-story-heading{align-items:flex-start;flex-direction:column;gap:.6rem}.interest-home-strip{height:128px}.media-expand{opacity:1}}
+@media(max-width:480px){.interest-media-pair{gap:.5rem}.interest-media figcaption{font-size:.61rem}.interest-story h3{font-size:1.75rem}.interest-home-strip{height:100px}}
+@media(prefers-reduced-motion:reduce){.interest-media-link img,.interest-home-strip img{transition:none}.interest-media-link:hover img,.interest-home-strip:hover img{transform:none}}
