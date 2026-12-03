@@ -34,7 +34,7 @@ def layout(title, description, content, canonical, current="blog"):
 <link rel="stylesheet" href="/blog/assets/journal.css">
 </head>
 <body>
-<nav aria-label="Main navigation"><div class="nav-inner"><a class="logo" href="/" aria-label="Pranav Kanuparthi home">PK_</a><div class="nav-links"><a href="/">Home</a><a href="/about/">About</a><a href="/work/">Work</a><a href="/blog/" aria-current="page">Journal</a><a href="/research/">Research</a><a href="/contact/">Contact</a><a href="https://drive.google.com/file/d/1uS7PuvZ6ZcvtGFDEi8jyIaxUTA9T_DV6/view" target="_blank" rel="noopener noreferrer">Resume ↗</a></div></div></nav>
+<nav aria-label="Main navigation"><div class="nav-inner"><a class="logo" href="/" aria-label="Pranav Kanuparthi home">PK_</a><div class="nav-links"><a href="/">Home</a><a href="/about/">About</a><a href="/work/">Projects</a><a href="/blog/" aria-current="page">Journal</a><a href="/research/">Research</a><a href="/contact/">Contact</a><a href="https://drive.google.com/file/d/1uS7PuvZ6ZcvtGFDEi8jyIaxUTA9T_DV6/view" target="_blank" rel="noopener noreferrer">Resume ↗</a></div></div></nav>
 <main>{content}</main>
 <footer><div class="wrap"><span>© 2026 Pranav Kanuparthi</span><span>Machine learning · Robotics · Engineering notes</span></div></footer>
 </body>
