@@ -75,10 +75,46 @@ def post(item, is_log=False):
     content = hero(kicker, item["title"], item["summary"]) + f'<div class="wrap"><article class="article">{crumbs}{body}<div class="article-nav"><a class="link" href="{return_link}">← {return_text}</a></div></article></div>'
     write(url, layout(item["title"], item["summary"], content, url, "stingray" if is_log else "blog"))
 
+
+ALBATROSS = BASE + "albatross/"
+A = CONTENT["albatross"]
+
+def albatross_url(item):
+    return ALBATROSS + item["slug"] + "/"
+
+def albatross_card():
+    return f'<a class="project-card" href="{ALBATROSS}"><div class="meta"><span class="tag">Concept</span> Autonomous sailing</div><h2>Albatross</h2><p>{e(A["summary"])}</p><span class="link">Explore the journal ↗</span></a>'
+
+def albatross_log_row(item):
+    return log_row(item).replace(log_url(item), albatross_url(item), 1)
+
+def albatross_note_card(item):
+    return article_card(item).replace(article_url(item), albatross_url(item), 1)
+
+def build_albatross():
+    logs = sorted(A["logs"], key=lambda item: item["date"], reverse=True)
+    notes = A["notes"]
+    stats = f'<div class="stats"><div><strong>{len(logs):02d}</strong><span class="mono">Activity logs</span></div><div><strong>V1</strong><span class="mono">Planned prototype</span></div><div><strong>R&amp;D</strong><span class="mono">Current stage</span></div></div>'
+    journal = hero("Project journal / 02 · Autonomous sailing", "Albatross.", A["summary"], stats) + f'<div class="wrap"><section class="section"><div class="heading-row"><h2>Development timeline</h2><span class="mono">Newest first</span></div><div class="note">Concept stage. Dimensions, cost, endurance and range are targets or estimates, not validated results. No hardware or water trials yet.</div><div class="archive">{"".join(albatross_log_row(item) for item in logs)}</div></section><section class="section"><div class="heading-row"><h2>Design and technical notes</h2></div><div class="grid">{"".join(albatross_note_card(item) for item in notes)}</div></section></div>'
+    write(ALBATROSS, layout("Albatross development journal", A["summary"], journal, ALBATROSS))
+    for item, is_log in [(i, True) for i in logs] + [(i, False) for i in notes]:
+        url = albatross_url(item)
+        kicker = (item["date"] + " · " + item["status"] + " · " if is_log else "Technical note · ") + item["category"]
+        body = "".join(f"<h2>{e(heading)}</h2><p>{e(paragraph)}</p>" for heading, paragraph in item["sections"])
+        if item.get("photos"):
+            pictures = []
+            for photo in item["photos"]:
+                src = BASE + "assets/" + photo["file"]
+                pictures.append(f'<figure><a href="{e(src)}"><img src="{e(src)}" loading="lazy" alt="{e(photo["alt"])}"></a><figcaption>{e(photo["caption"])}</figcaption></figure>')
+            body += '<h2>Photographic evidence</h2><div class="photos">' + "".join(pictures) + "</div>"
+        content = hero(kicker, item["title"], item["summary"]) + f'<div class="wrap"><article class="article"><div class="crumbs"><a href="/blog/">Journal</a> / <a href="{ALBATROSS}">Albatross</a> / Entry</div>{body}<div class="article-nav"><a class="link" href="{ALBATROSS}">← Albatross journal</a></div></article></div>'
+        write(url, layout(item["title"], item["summary"], content, url))
+
 def main():
     cards = "".join(article_card(item) for item in ARTICLES)
-    latest = "".join(log_row(item) for item in LOGS[:3])
-    home = hero("Engineering notes", "Engineering journal", "Notes on ML systems, hardware prototypes, and the decisions behind them. I record experiments, results, problems, and next steps.") + f'<div class="wrap"><section class="section"><p class="kicker">Project journal / 01</p><a class="project-card" href="{STINGRAY}"><div class="meta"><span class="tag">Active prototype</span> Underwater robotics</div><h2>Stingray</h2><p>An early-stage underwater robot prototype. The journal covers mechanical design, print trials, planned electronics, and testing as the work progresses.</p><span class="link">Explore the journal ↗</span></a></section><section class="section"><div class="heading-row"><h2>Technical articles</h2></div><div class="grid">{cards}</div></section><section class="section"><div class="heading-row"><h2>Recent project updates</h2><a class="link" href="{STINGRAY}">View all ↗</a></div><div class="archive">{latest}</div></section></div>'
+    combined = [(item, log_row) for item in LOGS] + [(item, albatross_log_row) for item in A["logs"]]
+    latest = "".join(render(item) for item, render in sorted(combined, key=lambda entry: entry[0]["date"], reverse=True)[:3])
+    home = hero("Engineering notes", "Engineering journal", "Notes on ML systems, hardware prototypes, and the decisions behind them. I record experiments, results, problems, and next steps.") + f'<div class="wrap"><section class="section"><p class="kicker">Project journal / 01</p><a class="project-card" href="{STINGRAY}"><div class="meta"><span class="tag">Active prototype</span> Underwater robotics</div><h2>Stingray</h2><p>An early-stage underwater robot prototype. The journal covers mechanical design, print trials, planned electronics, and testing as the work progresses.</p><span class="link">Explore the journal ↗</span></a><p class="kicker" style="margin-top:2rem">Project journal / 02</p>{albatross_card()}</section><section class="section"><div class="heading-row"><h2>Technical articles</h2></div><div class="grid">{cards}</div></section><section class="section"><div class="heading-row"><h2>Recent project updates</h2></div><div class="archive">{latest}</div></section></div>'
     write(BASE, layout("Engineering journal", "Project notes, technical articles, and engineering logs.", home, BASE))
     stats = f'<div class="stats"><div><strong>{len(LOGS):02d}</strong><span class="mono">Activity logs</span></div><div><strong>01</strong><span class="mono">Active prototype</span></div><div><strong>R&amp;D</strong><span class="mono">Current stage</span></div></div>'
     journal = hero("Project journal / 01 · Underwater robotics", "Stingray.", "I'm building a modular, stingray-inspired ROV. The current focus is mechanical prototyping; electronics integration and underwater trials are later steps. This journal records the work as it develops.", stats) + f'<div class="wrap"><section class="section"><div class="heading-row"><h2>Development timeline</h2><span class="mono">Newest first</span></div><div class="note">Mechanical prototyping is underway. Photos show manufacturing progress, not underwater performance. Retrospective notes are identified, and observations are separated from possible explanations.</div><div class="archive">{"".join(log_row(item) for item in LOGS)}</div></section><section class="section"><div class="heading-row"><h2>Design and technical notes</h2><a class="link" href="{BASE}">All articles ↗</a></div><div class="grid">{cards}</div></section></div>'
@@ -87,6 +123,7 @@ def main():
         post(item)
     for item in LOGS:
         post(item, True)
+    build_albatross()
     print(f"Built {len(ARTICLES)} technical articles and {len(LOGS)} development logs.")
 
 if __name__ == "__main__":
