@@ -393,6 +393,26 @@
           [
             "Documentation and evidence",
             "For every activity record date, subsystem, objective, baseline or revision, setup, actions, observations, evidence, decision, uncertainty and next action. Preserve failed tests, photographs, CAD and software revisions, actual purchase costs and measured results. Mark proposed, built and validated states separately."
+          ],
+          [
+            "Solar-assisted endurance — proposed revision, December 3, 2026",
+            "Use wind for propulsion and photovoltaic charging for electrical loads. Target energy-neutral operation in favorable sun with reduced video duty cycle; continuous live streaming and indefinite operation are not guaranteed. Keep the 4–6 hour initial test target, then work toward a supervised daylight and overnight energy-budget test before any multi-day trial."
+          ],
+          [
+            "Preliminary energy budget",
+            "Assume an illustrative average electrical demand of 2 W in reduced-power navigation mode and 4 W in streaming mode, to be measured on the actual vessel. These require 48 and 96 Wh/day respectively. With four peak-sun-hours and a provisional 65% net harvest factor allowing for shade, orientation, temperature and conversion losses, 10 W, 20 W and 30 W of panels deliver about 26, 52 and 78 Wh/day. Continuous 4 W operation would require about 37 W of rated solar capacity under those assumptions. Seasonal weather can substantially reduce harvest."
+          ],
+          [
+            "Solar array and battery",
+            "Target 15–20 W of low-profile lightweight marine-capable photovoltaic panels if the measured deck geometry allows; consider 25–30 W on a larger hull if the load budget requires it. A representative 10 W marine flexible module measures 446 × 185 mm (Go Power Solar Flex 10 W; https://gopowersolar.com/products/10-watt-flexible-solar-panel/). Two modules cannot practically be fitted end-to-end on the original 900 mm hull with rigging and clearance. Revisit hull length, beam and sail shading before choosing panels. Candidate battery: protected 12.8 V 6 Ah LiFePO4 (76.8 Wh nominal; about 61 Wh at an illustrative 80% usable fraction), subject to mass, peak-current and charging specifications. Use a compatible low-quiescent-current solar controller, fusing, low-temperature charge protection per battery specification, separate regulated control and computer rails, and energy metering. Verify panel voltage under heat and shade, controller input limits and battery charge requirements."
+          ],
+          [
+            "Energy-aware mission behavior",
+            "Keep the safety-critical navigation controller and manual override available. Stream video on demand or during planned windows, reduce bitrate when appropriate, and gracefully shut down or power-gate the camera computer when reserve is low. Prioritize return or supervised recovery before battery depletion; wind and communications constraints mean return-to-home is not guaranteed. Do not rely solely on battery voltage for state of charge. Measure actual energy use and solar harvest with a logging current/voltage sensor."
+          ],
+          [
+            "Validation and cost implications",
+            "Bench-test load in each mode and peak servo currents, measure controller standby draw, then characterize charging across sun angles and simulated shading. Test a supervised day/night cycle and verify battery reserve before longer operations. Solar hardware, charging electronics and potentially a larger battery are incremental costs not included in the original $570 planning allowance; preliminary additional allowance $80–150, unverified and excluding a possible hull enlargement. Solar sizing method reference: University of Maryland Extension, Working on Solar Design and System Sizing, https://extension.umd.edu/resource/working-solar-design-and-system-sizing-fs-2023-0655."
           ]
         ]
       }
