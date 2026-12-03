@@ -1144,3 +1144,13 @@ body{-webkit-user-select:text;user-select:text}
 .research-card-footer{margin-top:auto;padding-top:.8rem;border-top:1px solid rgba(0,0,0,.1);color:var(--muted)}
 @media(max-width:730px){.catalog-grid,.professional-grid,.research-grid{grid-template-columns:1fr}.catalog-media{height:260px}.catalog-card-meta{flex-wrap:wrap}.catalog-group-title{align-items:flex-start;flex-direction:column;gap:.45rem}.catalog-group-title>span{text-align:left}.work-case{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.catalog-card,.professional-card,.research-card{transition:none}}
+
+/* Project directory table of contents */
+.project-toc-wrap{background:var(--black);border-bottom:1px solid rgba(0,0,0,.1)}
+.project-toc{max-width:1104px;margin:0 auto;padding:1.1rem 3rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+.project-toc a{display:flex;align-items:center;gap:.85rem;padding:.75rem 0;border-bottom:1px solid rgba(0,0,0,.12);color:var(--light);text-decoration:none;font:.71rem/1.5 var(--font-mono)}
+.project-toc a:hover{color:var(--amber);border-color:var(--amber)}
+.project-toc a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.project-toc a span{color:var(--blue);font-size:.62rem}
+#independent-builds,#case-studies,#prototypes,#current,#selected{scroll-margin-top:85px}
+@media(max-width:730px){.project-toc{grid-template-columns:1fr;padding:1rem 1.5rem;gap:0}.project-toc a{padding:.65rem 0}}
