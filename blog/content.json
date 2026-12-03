@@ -296,5 +296,126 @@
         }
       ]
     }
-  ]
+  ],
+  "albatross": {
+    "slug": "albatross",
+    "name": "Albatross",
+    "category": "Autonomous sailing",
+    "status": "Concept",
+    "summary": "A small wind-powered surface vessel for autonomous navigation and live onboard video. The first prototype will be tested on sheltered freshwater.",
+    "logs": [
+      {
+        "slug": "2026-12-03-project-kickoff",
+        "date": "2026-12-03",
+        "title": "Defining the first autonomous sailboat prototype",
+        "category": "Project planning",
+        "status": "Concept",
+        "summary": "Established the initial mission, candidate architecture, budget and test sequence. No hardware has been built or tested yet.",
+        "sections": [
+          [
+            "Objective",
+            "Build a miniature sailing vessel that can follow GPS waypoints and stream a live forward-facing camera feed to a shore station. The first mission is a supervised freshwater trial, not an offshore voyage."
+          ],
+          [
+            "Design decisions",
+            "The proposed configuration is a segmented 900 mm PETG monohull with a ballasted keel, rudder, conventional mainsail and jib, sealed electronics hatch, and internal flotation. A dedicated autopilot handles sailing control while a Raspberry Pi handles video. The proposed name is Albatross."
+          ],
+          [
+            "Baseline and constraints",
+            "The Bambu Lab A1 has a 256 × 256 × 256 mm build volume and a 0.6 mm hardened-steel nozzle. Four hull sections are a starting concept, subject to the actual section geometry, joint design and print orientation. Regular PETG is the initial candidate based on earlier Stingray fabrication experience."
+          ],
+          [
+            "Observed result and evidence",
+            "The outcome of this session is a concept and a preliminary architecture only. No CAD, purchased components, test data, photographs or validated performance figures are available yet."
+          ],
+          [
+            "Risks and uncertainties",
+            "Displacement, ballast, stability, sail sizing, sealing, radio range, power budget and the ability to return under variable wind remain unverified. A calm or adverse wind can prevent a sail-only vessel from returning; manual control and a physical recovery plan are required."
+          ],
+          [
+            "Next action",
+            "Create a mass and buoyancy budget, define the hull and keel geometry in Fusion 360, and establish measurable acceptance criteria before ordering components or printing the full hull."
+          ]
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "slug": "v1-design-baseline",
+        "title": "V1 design baseline and validation plan",
+        "category": "Systems engineering",
+        "summary": "Proposed dimensions, control architecture, communications, component budget, and staged acceptance tests.",
+        "sections": [
+          [
+            "Mission and requirements",
+            "The vessel should navigate a waypoint course under sail, report position and system health, stream live video, and support manual takeover and safe recovery. V1 targets sheltered freshwater and supervised line-of-sight operation. Ocean operation, collision avoidance and long-range autonomy are outside the first validation scope."
+          ],
+          [
+            "Mechanical baseline",
+            "Targets: 900 mm hull length, 230–250 mm beam, 900–1,100 mm mast above deck, and 3–5 kg loaded displacement. Candidate construction: four PETG hull sections with keyed reinforced sealed joints, gasketed access hatch, carbon tube mast and boom, polyester sailcloth, removable ballast keel, rudder and internal flotation. Section envelopes must fit the printer, including allowances for supports and joint geometry. Self-righting and watertightness are design goals, not demonstrated capabilities."
+          ],
+          [
+            "Navigation and control",
+            "Candidate autopilot: Pixhawk-compatible controller running ArduPilot Rover sailboat support, connected to GNSS, compass/IMU and apparent wind-direction sensor. A sail winch and rudder servo provide actuation. Configure manual RC override, waypoint navigation, a geofence, loss-of-link behavior and supervised recovery. Validate modes, wind calibration and servo limits before autonomous trials. A separate Raspberry Pi means a video application failure need not interrupt navigation, provided power and interfaces are designed to avoid common failures."
+          ],
+          [
+            "Camera and communications",
+            "Candidate video stack: Raspberry Pi Zero 2 W, Camera Module 3 Wide, H.264 encoding and a browser-compatible WebRTC stream. Target 720p; verify actual encoding performance, bitrate, latency and link reliability on the selected hardware. Start with local Wi-Fi video and separate RC and telemetry links. MAVLink is the proposed telemetry protocol. A shore dashboard may later use FastAPI, React/TypeScript and MapLibre. LTE is a later option where coverage exists."
+          ],
+          [
+            "Power and endurance",
+            "Initial endurance goal is 4–6 hours; no power measurements exist. Size the battery from measured controller, computer, radio and servo duty-cycle loads, with peak current and reserve included. A protected battery enclosure, fusing and appropriate regulators are required. A small auxiliary motor is optional and not included in the initial cost estimate; its impact on power, mass and drag must be evaluated."
+          ],
+          [
+            "Preliminary bill of materials",
+            "Planning allowances in USD: PETG 40; autopilot 100; Pi Zero 2 W 15; wide camera 35; GNSS/compass 35; wind sensor 25; winch servo 30; rudder servo 25; RC transmitter/receiver 65; telemetry radio 40; battery/regulators 50; rig and sail material 45; keel/ballast 25; seals, cables and hardware 40. Total: $570 against a provisional $600 budget, before tax, shipping, tools and optional motor. Prices are estimates, not verified quotes; compatibility is unconfirmed."
+          ],
+          [
+            "Stage 1 — hull and stability",
+            "Prepare a mass budget and hydrostatics estimate. Print joint coupons first; evaluate assembly, static leak resistance and mechanical strength. Test unloaded and loaded flotation, heel recovery and controlled capsize recovery with safe retrieval. Do not proceed with electronics on board until the enclosure and flotation are tested."
+          ],
+          [
+            "Stage 2 — manual sailing",
+            "Verify radio range, fail-safe settings, rudder movement and sail winch travel on the bench. On sheltered water, complete a supervised manual course with tacking and gybing. Record wind conditions, recovery method and any steering or rigging faults."
+          ],
+          [
+            "Stage 3 — autonomy",
+            "Simulate waypoint navigation before field deployment. Validate GNSS and compass, wind sensing and manual takeover; then complete a five-waypoint course within a geofence and visual range. Test loss-of-link responses under supervision; sail-only return-to-home cannot be guaranteed."
+          ],
+          [
+            "Stage 4 — video and mission integration",
+            "Target a usable 720p stream at up to 100 m only after shorter-distance tests. Measure bitrate, latency, dropouts and power. Aim for a one-hour supervised autonomous mission with recorded telemetry, video, battery measurements and successful recovery before attempting longer trials."
+          ],
+          [
+            "Stage 5 — later research",
+            "Investigate weather-aware routing, obstacle detection, energy management and longer-range communications after basic sailing reliability is demonstrated. Keep Stingray and Albatross mechanically independent while exploring shared telemetry and mission software."
+          ],
+          [
+            "Documentation and evidence",
+            "For every activity record date, subsystem, objective, baseline or revision, setup, actions, observations, evidence, decision, uncertainty and next action. Preserve failed tests, photographs, CAD and software revisions, actual purchase costs and measured results. Mark proposed, built and validated states separately."
+          ],
+          [
+            "Solar-assisted endurance — proposed revision, December 3, 2026",
+            "Use wind for propulsion and photovoltaic charging for electrical loads. Target energy-neutral operation in favorable sun with reduced video duty cycle; continuous live streaming and indefinite operation are not guaranteed. Keep the 4–6 hour initial test target, then work toward a supervised daylight and overnight energy-budget test before any multi-day trial."
+          ],
+          [
+            "Preliminary energy budget",
+            "Assume an illustrative average electrical demand of 2 W in reduced-power navigation mode and 4 W in streaming mode, to be measured on the actual vessel. These require 48 and 96 Wh/day respectively. With four peak-sun-hours and a provisional 65% net harvest factor allowing for shade, orientation, temperature and conversion losses, 10 W, 20 W and 30 W of panels deliver about 26, 52 and 78 Wh/day. Continuous 4 W operation would require about 37 W of rated solar capacity under those assumptions. Seasonal weather can substantially reduce harvest."
+          ],
+          [
+            "Solar array and battery",
+            "Target 15–20 W of low-profile lightweight marine-capable photovoltaic panels if the measured deck geometry allows; consider 25–30 W on a larger hull if the load budget requires it. A representative 10 W marine flexible module measures 446 × 185 mm (Go Power Solar Flex 10 W; https://gopowersolar.com/products/10-watt-flexible-solar-panel/). Two modules cannot practically be fitted end-to-end on the original 900 mm hull with rigging and clearance. Revisit hull length, beam and sail shading before choosing panels. Candidate battery: protected 12.8 V 6 Ah LiFePO4 (76.8 Wh nominal; about 61 Wh at an illustrative 80% usable fraction), subject to mass, peak-current and charging specifications. Use a compatible low-quiescent-current solar controller, fusing, low-temperature charge protection per battery specification, separate regulated control and computer rails, and energy metering. Verify panel voltage under heat and shade, controller input limits and battery charge requirements."
+          ],
+          [
+            "Energy-aware mission behavior",
+            "Keep the safety-critical navigation controller and manual override available. Stream video on demand or during planned windows, reduce bitrate when appropriate, and gracefully shut down or power-gate the camera computer when reserve is low. Prioritize return or supervised recovery before battery depletion; wind and communications constraints mean return-to-home is not guaranteed. Do not rely solely on battery voltage for state of charge. Measure actual energy use and solar harvest with a logging current/voltage sensor."
+          ],
+          [
+            "Validation and cost implications",
+            "Bench-test load in each mode and peak servo currents, measure controller standby draw, then characterize charging across sun angles and simulated shading. Test a supervised day/night cycle and verify battery reserve before longer operations. Solar hardware, charging electronics and potentially a larger battery are incremental costs not included in the original $570 planning allowance; preliminary additional allowance $80–150, unverified and excluding a possible hull enlargement. Solar sizing method reference: University of Maryland Extension, Working on Solar Design and System Sizing, https://extension.umd.edu/resource/working-solar-design-and-system-sizing-fs-2023-0655."
+          ]
+        ]
+      }
+    ]
+  }
 }
