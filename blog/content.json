@@ -301,7 +301,7 @@
     "slug": "albatross",
     "name": "Albatross",
     "category": "Autonomous sailing",
-    "status": "Concept",
+    "status": "Fabrication",
     "summary": "A small wind-powered surface vessel for autonomous navigation and live onboard video. The first prototype will be tested on sheltered freshwater.",
     "logs": [
       {
@@ -335,6 +335,32 @@
           [
             "Next action",
             "Create a mass and buoyancy budget, define the hull and keel geometry in Fusion 360, and establish measurable acceptance criteria before ordering components or printing the full hull."
+          ]
+        ]
+      },
+      {
+        "slug": "2026-12-04-starboard-bow-print",
+        "date": "2026-12-04",
+        "title": "First hull print: starboard bow",
+        "category": "Fabrication",
+        "status": "Printed",
+        "summary": "The first documented Albatross hull section has been printed. Photographs show a largely smooth shell with visible layer banding near the narrow bow tip.",
+        "sections": [
+          [
+            "Objective",
+            "Begin physical fabrication of the segmented V0.1 hull by printing the starboard bow (section 01)."
+          ],
+          [
+            "Observations",
+            "Two photographs of the same component show a continuous curved shell, generally smooth visible surface, and more prominent layer bands near the narrow end. A few fine surface strands are visible. No large crack or gross deformation is apparent from these views."
+          ],
+          [
+            "Assessment",
+            "Provisional visual pass only. The photographs cannot establish dimensional accuracy, layer adhesion, wall thickness, material, slicer settings, part mass or water resistance. The source photographs were supplied by the builder; they are not embedded in this entry."
+          ],
+          [
+            "Next action",
+            "Record actual filament, nozzle and slicer settings, print time and mass. Inspect the narrow tip and mating edge for defects, measure wall thickness and compare the dimensions with CAD. Print the matching port bow to check dry alignment before bonding. Hold off on printing the entire hull until joint design, reinforcement and the mass and buoyancy budget have been reviewed."
           ]
         ]
       }
