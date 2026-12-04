@@ -1154,3 +1154,17 @@ body{-webkit-user-select:text;user-select:text}
 .project-toc a span{color:var(--blue);font-size:.62rem}
 #independent-builds,#case-studies,#prototypes,#current,#selected{scroll-margin-top:85px}
 @media(max-width:730px){.project-toc{grid-template-columns:1fr;padding:1rem 1.5rem;gap:0}.project-toc a{padding:.65rem 0}}
+
+
+/* Project hierarchy: two parent projects, milestones nested in each card */
+.catalog-card:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+.catalog-name-link{color:inherit;text-decoration:none}
+.catalog-name-link:hover,.catalog-name-link:focus-visible{color:var(--amber)}
+.catalog-activity{display:flex;flex-direction:column;gap:.35rem;padding:.9rem 0 1.05rem;margin-top:auto;border-top:1px solid rgba(0,0,0,.12)}
+.catalog-activity-label{font:.63rem/1.5 var(--font-mono);color:var(--blue);letter-spacing:.08em;text-transform:uppercase}
+.catalog-activity-title{font:700 .96rem/1.55 var(--font-display);color:var(--white);text-decoration:none}
+.catalog-activity-title:hover,.catalog-activity-title:focus-visible{color:var(--amber)}
+.catalog-activity-detail{font:.79rem/1.6 var(--font-body);color:var(--muted);font-weight:300}
+.catalog-card-foot{margin-top:0}
+.catalog-card-foot .catalog-action{text-decoration:none}
+.catalog-card-foot .catalog-action:hover,.catalog-card-foot .catalog-action:focus-visible{text-decoration:underline}
