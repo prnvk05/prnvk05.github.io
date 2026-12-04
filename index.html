@@ -60,9 +60,6 @@
   </div>
   <div class="interest-grid-heading"><h3>Outside work</h3><span>Interests / 05</span></div>
   <div class="interest-home-grid"><a class="interest-tile interest-tile--sailing interest-tile--media" href="/about/#sailing" aria-label="Sailing: Small boats, time under sail, and learning seamanship.">
-  <span class="interest-tile-media" aria-hidden="true"><img class="interest-tile-image" src="/assets/interest-gallery/under-sail.webp" data-still="/assets/interest-gallery/under-sail.webp" data-motion="/assets/interest-gallery/sailing-loop.gif" alt="" loading="lazy" decoding="async"></span>
-  <span class="interest-tile-wash" aria-hidden="true"></span>
-  
   <span class="interest-tile-body">
     <span class="interest-tile-meta">01 / On the water</span>
     <span class="interest-tile-title">Sailing</span>
@@ -71,9 +68,6 @@
   </span>
 </a>
 <a class="interest-tile interest-tile--driving interest-tile--media" href="/about/#driving" aria-label="Driving: Driving and the machines behind it.">
-  <span class="interest-tile-media" aria-hidden="true"><img class="interest-tile-image" src="/assets/interest-gallery/gr86-at-night.webp"  alt="" loading="lazy" decoding="async"></span>
-  <span class="interest-tile-wash" aria-hidden="true"></span>
-  
   <span class="interest-tile-body">
     <span class="interest-tile-meta">02 / On the road</span>
     <span class="interest-tile-title">Driving</span>
@@ -82,9 +76,6 @@
   </span>
 </a>
 <a class="interest-tile interest-tile--motorcycling interest-tile--media" href="/about/#riding" aria-label="Motorcycling: Motorcycle rides and time away from the desk.">
-  <span class="interest-tile-media" aria-hidden="true"><img class="interest-tile-image" src="/assets/interest-gallery/on-the-motorcycle.webp" data-still="/assets/interest-gallery/on-the-motorcycle.webp" data-motion="/assets/interest-gallery/motorcycle-loop.gif" alt="" loading="lazy" decoding="async"></span>
-  <span class="interest-tile-wash" aria-hidden="true"></span>
-  
   <span class="interest-tile-body">
     <span class="interest-tile-meta">03 / Two wheels</span>
     <span class="interest-tile-title">Motorcycling</span>
@@ -93,9 +84,6 @@
   </span>
 </a>
 <a class="interest-tile interest-tile--sporting-clays interest-tile--media" href="/about/#sporting-clays" aria-label="Sporting clays: Practice, focus, and timing.">
-  <span class="interest-tile-media" aria-hidden="true"><img class="interest-tile-image" src="/assets/interest-gallery/sporting-clays.webp" data-still="/assets/interest-gallery/sporting-clays.webp" data-motion="/assets/interest-gallery/sporting-clays-loop.gif" alt="" loading="lazy" decoding="async"></span>
-  <span class="interest-tile-wash" aria-hidden="true"></span>
-  
   <span class="interest-tile-body">
     <span class="interest-tile-meta">04 / At the range</span>
     <span class="interest-tile-title">Sporting clays</span>
@@ -105,7 +93,6 @@
 </a>
 <a class="interest-tile interest-tile--boxing interest-tile--text" href="/about/#life" aria-label="Boxing: An ongoing practice away from the screen.">
   
-  <span class="interest-tile-wash" aria-hidden="true"></span>
   <span class="interest-tile-wordmark" aria-hidden="true">BOXING</span>
   <span class="interest-tile-body">
     <span class="interest-tile-meta">05 / In training</span>
@@ -206,22 +193,6 @@
     });
   });
 
-
-  // Animate interest tiles only while a pointer hovers, never by default.
-  // Reduced-motion preferences and touch devices always use the still images.
-  const interestMotionOK = window.matchMedia('(hover: hover) and (pointer: fine)').matches
-    && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (interestMotionOK) {
-    document.querySelectorAll('.interest-tile-image[data-motion]').forEach(img => {
-      const tile = img.closest('.interest-tile');
-      if (!tile) return;
-      tile.addEventListener('pointerenter', event => {
-        if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
-        img.src = img.dataset.motion;
-      });
-      tile.addEventListener('pointerleave', () => { img.src = img.dataset.still; });
-    });
-  }
 
   // Custom cursor
   const cursorEl = document.getElementById('cursor');
