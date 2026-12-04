@@ -83,7 +83,7 @@ def albatross_url(item):
     return ALBATROSS + item["slug"] + "/"
 
 def albatross_card():
-    return f'<a class="project-card" href="{ALBATROSS}"><div class="meta"><span class="tag">Concept</span> Autonomous sailing</div><h2>Albatross</h2><p>{e(A["summary"])}</p><span class="link">Explore the journal ↗</span></a>'
+    return f'<a class="project-card" href="{ALBATROSS}"><div class="meta"><span class="tag">{e(A["status"])}</span> Autonomous sailing</div><h2>Albatross</h2><p>{e(A["summary"])}</p><span class="link">Explore the journal ↗</span></a>'
 
 def albatross_log_row(item):
     return log_row(item).replace(log_url(item), albatross_url(item), 1)
@@ -94,8 +94,8 @@ def albatross_note_card(item):
 def build_albatross():
     logs = sorted(A["logs"], key=lambda item: item["date"], reverse=True)
     notes = A["notes"]
-    stats = f'<div class="stats"><div><strong>{len(logs):02d}</strong><span class="mono">Activity logs</span></div><div><strong>V1</strong><span class="mono">Planned prototype</span></div><div><strong>R&amp;D</strong><span class="mono">Current stage</span></div></div>'
-    journal = hero("Project journal / 02 · Autonomous sailing", "Albatross.", A["summary"], stats) + f'<div class="wrap"><section class="section"><div class="heading-row"><h2>Development timeline</h2><span class="mono">Newest first</span></div><div class="note">Concept stage. Dimensions, cost, endurance and range are targets or estimates, not validated results. No hardware or water trials yet.</div><div class="archive">{"".join(albatross_log_row(item) for item in logs)}</div></section><section class="section"><div class="heading-row"><h2>Design and technical notes</h2></div><div class="grid">{"".join(albatross_note_card(item) for item in notes)}</div></section></div>'
+    stats = f'<div class="stats"><div><strong>{len(logs):02d}</strong><span class="mono">Activity logs</span></div><div><strong>V1</strong><span class="mono">Prototype</span></div><div><strong>R&amp;D</strong><span class="mono">Current stage</span></div></div>'
+    journal = hero("Project journal / 02 · Autonomous sailing", "Albatross.", A["summary"], stats) + f'<div class="wrap"><section class="section"><div class="heading-row"><h2>Development timeline</h2><span class="mono">Newest first</span></div><div class="note">Early fabrication. The starboard bow has been printed; assembly, strength, watertightness, stability and water trials remain unverified. Dimensions, cost, endurance and range are design targets or estimates.</div><div class="archive">{"".join(albatross_log_row(item) for item in logs)}</div></section><section class="section"><div class="heading-row"><h2>Design and technical notes</h2></div><div class="grid">{"".join(albatross_note_card(item) for item in notes)}</div></section></div>'
     write(ALBATROSS, layout("Albatross development journal", A["summary"], journal, ALBATROSS))
     for item, is_log in [(i, True) for i in logs] + [(i, False) for i in notes]:
         url = albatross_url(item)
