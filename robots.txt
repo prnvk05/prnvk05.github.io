@@ -1,0 +1,4 @@
+# Request that compliant crawlers do not access this website.
+# This is voluntary guidance, not access control or an anti-scraping guarantee.
+User-agent: *
+Disallow: /
