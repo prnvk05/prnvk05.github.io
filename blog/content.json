@@ -305,6 +305,152 @@
     "summary": "A small wind-powered surface vessel for autonomous navigation and live onboard video. The first prototype will be tested on sheltered freshwater.",
     "logs": [
       {
+        "slug": "2026-12-06-sideways-bow-no-stabilizers",
+        "date": "2026-12-06",
+        "title": "Sideways bow: retain the ribs, remove the print braces",
+        "category": "Manufacturing experiment",
+        "status": "Design",
+        "summary": "Prepared port and starboard pointed bow STLs oriented sideways, retaining permanent internal reinforcement and removing the vertical-print sacrificial braces.",
+        "sections": [
+          [
+            "Decision",
+            "Test sideways printing as a less disruptive alternative to V0.5. The builder explicitly requested removal of the external stabilizers while keeping the pointed bow, ribs and other permanent structural elements."
+          ],
+          [
+            "Files prepared",
+            "The previous brace-free sideways test meshes were packaged as 01_PORT_hull_POINTED_FRAMED_SIDE_NO_STABILIZERS.stl and 01_STBD_hull_POINTED_FRAMED_SIDE_NO_STABILIZERS.stl with a README in albatross_bow_v0_4_side_no_stabilizers.zip. This is an orientation and manufacturing variant of V0.4, not a new full-hull revision."
+          ],
+          [
+            "Geometry and expected benefits",
+            "The earlier mesh inspection reports a 200 × 97.6 × 93.7 mm bounding box for each bow half, compared with 200 mm print height upright. The lower profile reduces the height by roughly 53%; the nominal model mass is about 109 g per half versus 141 g with braces. These are digital values, not physical measurements. The centerline mating edge faces the plate. The permanent reinforcement is retained."
+          ],
+          [
+            "Slicer starting point",
+            "Use the A1 0.4 mm stainless-steel nozzle, calibrated regular PETG, 0.20 mm layers, 25 mm/s outer wall speed, 40 mm/s inner wall speed, 500 mm/s² outer wall acceleration, 15 mm brim and normal/snug supports where required. Disable automatic orientation. Inspect curved-shell and rib overhangs in the sliced preview; removal of external braces does not eliminate the need for supports."
+          ],
+          [
+            "Acceptance test",
+            "Print only the starboard half first. Photograph it on the build plate, the outer surface and the internal rib area. Record actual print settings, time, mass, support removal, mating-edge fit and layer adhesion. Proceed with the matching port half only after review. No successful sideways print has been reported."
+          ],
+          [
+            "Scope",
+            "The two bow files were prepared in the conversation; they have not been uploaded as website downloads. The remaining ten hull sections have not been converted to this orientation. Structural strength, leakage and water trials are still pending."
+          ]
+        ]
+      },
+      {
+        "slug": "2026-12-06-ribbed-hull-print-failure",
+        "date": "2026-12-06",
+        "title": "ALB-FAIL-002: ribbed hull print failure",
+        "category": "Fabrication",
+        "status": "Failed",
+        "summary": "Photographs show a partially formed reinforced shell with severe loose filament at the narrow end, banding and stringing; the root cause is unresolved.",
+        "sections": [
+          [
+            "Failure evidence",
+            "The supplied photographs show recognizable transverse ribs, longitudinal stiffeners and three external sacrificial stabilizers, alongside pronounced irregular layers, fine stringing and loose filament at the narrow end. Additional side views show smoother regions between visible horizontal bands. These are treated as additional views of the same reported failure, not counted as separate failures; specimen identity and exact STL revision remain unconfirmed."
+          ],
+          [
+            "Interpretation",
+            "Loss of successful material deposition near the narrow end is visible. Possible contributors include shell oscillation, nozzle contact with curled or unsupported edges, changes in layer time and internal geometry near ribs, filament moisture and extrusion inconsistency. The photographs do not demonstrate any one cause or prove that the base detached."
+          ],
+          [
+            "Options considered",
+            "One proposed V0.5 manufacturing approach was to shorten the 200 mm longitudinal sections to 100 mm, print ribs and stringers separately and bond them into keyed shells. This would increase the number of shell pieces from 12 to 24 and add seams requiring reinforcement and sealing. No V0.5 files or results are claimed."
+          ],
+          [
+            "Decision",
+            "Pause full-size upright prints. Try a lower-profile sideways orientation of the existing pointed bow before committing to a more complex split hull. Use a calibrated regular PETG profile and inspect support coverage and layer paths."
+          ],
+          [
+            "Evidence limitations",
+            "The photos were reviewed but are not embedded in this entry. Actual temperatures, filament condition, print timing, nozzle collisions and the fracture or detachment circumstances were not measured. The specimen is rejected for final assembly."
+          ]
+        ]
+      },
+      {
+        "slug": "2026-12-05-v04-pointed-bow",
+        "date": "2026-12-05",
+        "title": "V0.4: pointed bow and nozzle change",
+        "category": "Mechanical design and fabrication",
+        "status": "Design",
+        "summary": "Sharpened the bow, preserved the V0.3 interfaces and adopted the 0.4 mm stainless-steel nozzle as the print baseline.",
+        "sections": [
+          [
+            "Bow geometry",
+            "The forward 200 mm section was revised to reduce the nominal stem width from 20 mm to 3.2 mm while retaining the original side profile, length, beam, internal ribs, stringers and removable braces. The small remaining stem thickness avoids a knife-sharp edge."
+          ],
+          [
+            "Compatibility",
+            "The earlier design record reports preserved interfaces to the remaining V0.3 hull sections and closed mesh checks. Only the two bow halves require replacement for this geometry change. Estimated retained hull mass is about 2.37 kg; the braced bow half estimate is about 141 g."
+          ],
+          [
+            "Printer configuration",
+            "The builder confirmed using the Bambu Lab A1 with a 0.4 mm stainless-steel nozzle. Regular PETG is the proposed material. The earlier experimental settings included 0.20 mm layers, Arachne walls, 25 mm/s outer walls, 40 mm/s inner walls, 500 mm/s² outer wall acceleration and a 15 mm brim. Actual settings used on later specimens are unconfirmed."
+          ],
+          [
+            "Open questions",
+            "The revised bow has not been validated for hydrodynamic performance, strength, fit or watertightness. The nozzle change does not itself require STL regeneration. Avoid abrasive carbon-fiber-filled filament with the stainless nozzle."
+          ]
+        ]
+      },
+      {
+        "slug": "2026-12-04-v03-internal-framing",
+        "date": "2026-12-04",
+        "title": "V0.3: ship-style internal framing",
+        "category": "Mechanical design",
+        "status": "Design",
+        "summary": "Generated a revised 12-part hull with tapered transverse frames, longitudinal stiffeners and retained external print braces.",
+        "sections": [
+          [
+            "Design rationale",
+            "The first fracture prompted a move toward a ship-style internal skeleton. Permanent ribs resist local shell deformation; longitudinal stiffeners distribute bending loads. Neither can compensate for weak interlayer bonding on its own."
+          ],
+          [
+            "Geometry",
+            "The earlier design record specifies a 1,200 mm hull, 300 mm beam, nominal 3.2 mm shell, 18 transverse frames, five longitudinal stiffeners, 6 mm rib depth, 4 mm nominal rib crown, 3 mm stringer depth and 12 mm stringer base width. Three sacrificial external braces remain per half. The ribs are tapered rather than fully rounded."
+          ],
+          [
+            "Mass trade-off",
+            "An initial heavier reinforcement concept was rejected. The model-based retained hull mass increased from about 1.68 kg for V0.1 to 2.38 kg for V0.3; the braced print set was estimated at 2.76 kg. These are calculated solid PETG estimates, not actual weighed parts."
+          ],
+          [
+            "Digital validation",
+            "The earlier generation record reports 12 connected closed meshes and 288 sampled cross-section checks, with a largest component of about 176 × 157 × 200 mm. Physical printability, load capacity, fit, joints, keel and mast supports, watertightness and stability remain unverified."
+          ],
+          [
+            "Next step",
+            "Print a small rib coupon or one bow half before scaling up. Revisit displacement and ballast requirements to account for added plastic mass."
+          ]
+        ]
+      },
+      {
+        "slug": "2026-12-04-v02-print-stabilizers",
+        "date": "2026-12-04",
+        "title": "V0.2: sacrificial print stabilizers",
+        "category": "Mechanical design",
+        "status": "Design",
+        "summary": "Added three removable external braces to each hull half after reports of parts falling during vertical printing.",
+        "sections": [
+          [
+            "Problem",
+            "The original 200 mm tall shell sections were reported to fall during printing. Automatic tree supports reportedly did not reach the shell until late in the print. Insufficient lateral stability is a hypothesis rather than an established root cause."
+          ],
+          [
+            "Design change",
+            "The V0.2 design retained the original nominal 1,200 × 300 mm hull geometry and introduced three tapered sacrificial stabilizers per component (36 across 12 hull halves), with larger feet and thin removal interfaces. Braces are to be cut and sanded after printing, not forcibly snapped off."
+          ],
+          [
+            "Digital assessment",
+            "The earlier CAD-generation record reports closed meshes and compatibility with the Bambu Lab A1 build volume. The model-based first-layer contact area for the bow increased by approximately 90%, excluding brim. These are geometry estimates, not measured stability or a successful print."
+          ],
+          [
+            "Next step",
+            "Test one bow half; observe bed adhesion, nozzle contact, shell movement and brace removal before committing to a full hull."
+          ]
+        ]
+      },
+      {
         "slug": "2026-12-04-hull-fracture-and-reinforcement",
         "date": "2026-12-04",
         "title": "Hull fracture and structural reinforcement",
