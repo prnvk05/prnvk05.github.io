@@ -335,6 +335,14 @@
           [
             "Evidence",
             "The supplied build plate photo was reviewed but not embedded. Actual material, temperatures, speeds, brim use, repair timing relative to test, and test forces were not supplied."
+          ],
+          [
+            "Follow-up visual inspection — December 12",
+            "Three additional close-up photographs show a flat adhesion specimen from its top, bottom and side. The top shows generally consistent diagonal extrusion lines with minor surface texture; the bottom has a consistent textured build-plate imprint; the visible edge appears straight with fairly uniform layers. No obvious open cracks, significant warping or layer separation are visible. The specimen receives a provisional visual pass only; dimensional accuracy, mass, internal bonding and bending strength remain unmeasured. The photographs do not establish whether all three flat specimens have identical quality."
+          ],
+          [
+            "Next fabrication gate",
+            "Retain the flat specimens as controls, label them and record their actual print settings. Proceed with one sideways rib specimen using the same calibrated regular PETG baseline and 0.4 mm hardened-steel nozzle. Inspect the sliced preview for unsupported areas, and evaluate rib formation, shell finish, support removal and dimensional fit before attempting a complete sideways bow. The three new photographs were reviewed but are not embedded."
           ]
         ]
       },
