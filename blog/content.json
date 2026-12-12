@@ -305,6 +305,122 @@
     "summary": "A small wind-powered surface vessel for autonomous navigation and live onboard video. The first prototype will be tested on sheltered freshwater.",
     "logs": [
       {
+        "slug": "2026-12-12-upright-adhesion-specimen-failure",
+        "date": "2026-12-12",
+        "title": "ALB-FAIL-003: upright adhesion specimens fail while flat prints complete",
+        "category": "Fabrication experiment",
+        "status": "Failed",
+        "summary": "Three flat specimens appear complete; upright specimens failed during printing and loose filament accumulated on the plate. Mechanical strength has not yet been measured.",
+        "sections": [
+          [
+            "Objective",
+            "Compare fabrication reliability and eventually mechanical strength of the same adhesion-bar geometry printed flat and upright."
+          ],
+          [
+            "Observed outcome",
+            "The photograph shows three flat bars that appear visually complete, two recognizable upright remnants and a mass of loose filament. The builder reports the vertical specimens are difficult to print. The exact number of attempted upright specimens is not independently verified from the image. This is a printability result only, not an adhesion-strength comparison."
+          ],
+          [
+            "Hypotheses",
+            "Small first-layer contact area, bed movement and nozzle contact could contribute to instability. The photograph does not establish whether the parts detached, fractured or shifted. Recent hotend repair is another process variable, not a confirmed cause."
+          ],
+          [
+            "Corrective actions",
+            "Favor low-profile printing for hull and structural components when feasible. For a controlled upright comparison, print one bar at a time with a 15 mm brim and use a calibrated regular PETG profile, low bed-motion acceleration and the same material and temperature conditions as flat controls. Keep the A1 enclosure open and avoid trapping heat. Observe initial adhesion and the point of failure; do not increase support complexity before identifying the failure mode."
+          ],
+          [
+            "Next experiment",
+            "Retain the flat specimens and label them with orientation and actual print parameters. Check dimensions and compare bending loads using equal spans and consistent loading only once usable upright specimens exist; use eye protection and contain fragments. Reprint the small rib coupon sideways after establishing the post-repair baseline, then attempt one brace-free sideways bow. No full-hull print or strength acceptance is claimed."
+          ],
+          [
+            "Evidence",
+            "The supplied build plate photo was reviewed but not embedded. Actual material, temperatures, speeds, brim use, repair timing relative to test, and test forces were not supplied."
+          ]
+        ]
+      },
+      {
+        "slug": "2026-12-12-printer-repair-and-maintenance",
+        "date": "2026-12-12",
+        "title": "Printer breakdown, hotend heating assembly replacement and maintenance",
+        "category": "Equipment maintenance",
+        "status": "Maintenance",
+        "summary": "A printer breakdown during the preceding week required replacement of the hotend heating assembly; cleaning and lubrication were also performed.",
+        "sections": [
+          [
+            "Incident",
+            "Reported December 12, 2026, for the preceding week. The Bambu Lab A1 suffered a breakdown that required replacement of its hotend heating assembly. Exact failure date, error code, diagnosis, downtime and costs were not supplied. The cause of the breakdown is not established."
+          ],
+          [
+            "Work performed",
+            "The builder reports replacing the hotend heating unit and performing system cleaning and lubrication. Photographs show the removed heating assembly and containers of Lucas white lithium grease (NLGI #2) and Super Lube multi-use synthetic oil with Syncolon (ISO 100). Specific application locations and quantities were not reported; the product photographs alone do not establish manufacturer compatibility or correct use."
+          ],
+          [
+            "Post-repair baseline",
+            "Printing activity has resumed, as shown by the adhesion specimen trial. This does not establish stable temperature control or full machine recovery. Verify the heating assembly is correctly seated and connections intact according to the manufacturer guide with power disconnected and the machine cooled. Run the recommended machine calibration and monitor a small test print. Stop if temperature errors, abnormal heating or damaged wiring are observed."
+          ],
+          [
+            "Maintenance follow-up",
+            "Follow Bambu Lab guidance for the appropriate lubricant and application location; oil is intended for the X and Y guide rails and grease for the Z lead screws. Keep lubricants off the build surface and belts. Verify lubricant compatibility rather than assuming either photographed product is approved. Official maintenance reference: https://wiki.bambulab.com/en/a1/maintenance/basic-maintenance."
+          ],
+          [
+            "Evidence and limitations",
+            "Three maintenance photographs were reviewed but not embedded in this entry. Exact maintenance steps and post-repair calibration results remain unconfirmed. Do not attribute earlier hull failures to the heating assembly without evidence."
+          ]
+        ]
+      },
+      {
+        "slug": "2026-12-12-mast-keel-and-combined-test-kit",
+        "date": "2026-12-12",
+        "title": "Shared mast–keel spine and combined fabrication test kit",
+        "category": "Mechanical design and test planning",
+        "status": "Design",
+        "summary": "Prepared bench-fit mast–keel specimens and consolidated hull, joint and adhesion test meshes; updated the baseline to a 0.4 mm hardened-steel nozzle.",
+        "sections": [
+          [
+            "Structural concept",
+            "Use a shared structural spine or mechanically coupled mast and keel spar to transfer sailing and ballast loads into a reinforced internal frame. A lightweight mast and metal keel spar are candidate materials. Mast position, fin center, shaft strength, sealing and corrosion isolation require engineering validation."
+          ],
+          [
+            "Test geometry",
+            "The earlier test-kit record describes a provisional 12 mm round shaft and alternative 20 × 4 mm flat spar, fit gauges, alignment plate, coupling mockups, fin specimens and port/starboard internal frame fit coupons. These are bench-fit specimens, not load-bearing hardware."
+          ],
+          [
+            "Combined test kit",
+            "The V0.2 test package was reported to include 18 STL meshes and eight STEP models: sideways bow halves, upright and sideways rib specimens, four joint specimens, flat and upright adhesion bars, and eight mast–keel specimens. Digital mesh and build-volume checks were reported. The archive is not hosted on the website."
+          ],
+          [
+            "Current printer baseline",
+            "The builder confirmed a 0.4 mm hardened-steel nozzle on the Bambu Lab A1. Regular PETG remains the planned baseline; actual filament and slicer settings for each test should be recorded. Begin with small repeatable tests before committing to a hull section."
+          ],
+          [
+            "Limits",
+            "No final spar dimensions, ballast mounting strength, hull joint strength or capsize performance have been validated. Do not suspend ballast from the printed fit-test parts."
+          ]
+        ]
+      },
+      {
+        "slug": "2026-12-09-deep-ballasted-keel",
+        "date": "2026-12-09",
+        "title": "Deep ballasted keel and passive self-righting",
+        "category": "Naval architecture",
+        "status": "Design",
+        "summary": "Made passive self-righting a design requirement; proposed a removable deep fin with adjustable ballast.",
+        "sections": [
+          [
+            "Requirement",
+            "Prioritize recovery from knockdown and capsize over shallow-water maneuverability. A deep keel alone does not guarantee self-righting; evaluate the whole vessel including hull, deck buoyancy, rig, battery and ballast."
+          ],
+          [
+            "Preliminary geometry",
+            "Target 350 mm fin depth below the hull and 2 kg adjustable ballast (candidate range 1.5–2.5 kg). The simplified gravitational moment for 2 kg at a 350 mm lever arm is about 6.9 N·m when horizontal, excluding buoyancy and other loads. This is not a complete stability or structural calculation."
+          ],
+          [
+            "Next steps",
+            "Recalculate displacement and center of gravity with the reinforced hull and electronics. Evaluate righting arms through inversion, keel mounting loads, sailing balance, sealing and flotation. Validate through supervised tethered water tests without live electronics initially. No self-righting performance has been demonstrated."
+          ]
+        ]
+      },
+      {
         "slug": "2026-12-06-sideways-bow-no-stabilizers",
         "date": "2026-12-06",
         "title": "Sideways bow: retain the ribs, remove the print braces",
