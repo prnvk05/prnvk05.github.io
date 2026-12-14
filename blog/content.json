@@ -305,6 +305,36 @@
     "summary": "A small wind-powered surface vessel for autonomous navigation and live onboard video. The first prototype will be tested on sheltered freshwater.",
     "logs": [
       {
+        "slug": "2026-12-13-curved-hull-test-visual-pass",
+        "date": "2026-12-13",
+        "title": "Curved hull test specimen: provisional visual pass",
+        "category": "Fabrication experiment",
+        "status": "Printed",
+        "summary": "A curved hull-related test specimen appears complete with generally clean surfaces and no obvious open cracks or layer separation. Fit, strength and watertightness remain unverified.",
+        "sections": [
+          [
+            "Test context",
+            "Reported December 13, 2026, following the printer heating assembly replacement, cleaning and lubrication, and the earlier flat-versus-upright adhesion experiment. The current documented machine configuration is a Bambu Lab A1 with a 0.4 mm hardened-steel nozzle; regular PETG is the intended baseline. Actual filament, slicer settings, print duration, part number and build orientation for this specimen have not been independently confirmed."
+          ],
+          [
+            "Visual inspection",
+            "Two photographs show what appears to be the same curved white specimen from different angles on a textured build plate. Its curved profile is recognizable, with mostly continuous surfaces, minor visible tonal banding and a few small strands. No obvious gross print collapse, open cracks or layer separation are visible. The stepped features may be intentional geometry; compare against the original STL before classifying them as defects. The images alone cannot establish dimensional accuracy, internal porosity or mechanical strength."
+          ],
+          [
+            "Result",
+            "Provisional visual pass for the photographed specimen. This is progress relative to the earlier upright print failures, not evidence that the repair eliminated all failure modes or that the full V0.5 hull is printable. Exact test-part identification remains pending; do not record this as a confirmed J0200 or full hull-section print."
+          ],
+          [
+            "Next validation gate",
+            "Record the exact STL, orientation, material and actual process settings. Check the curved profile against its mating part or CAD reference and inspect the edges for lifting and cracks. If it is a joint reinforcement, dry-fit it before bonding and test a representative adhesive joint dry and after immersion. Continue with the V0.5 sideways hull sequence only after the relevant fit and printability checks. No structural, watertightness or sailing acceptance is claimed."
+          ],
+          [
+            "Evidence",
+            "The two supplied photographs were reviewed. They are not embedded in this entry; no measured dimensions or loads were provided."
+          ]
+        ]
+      },
+      {
         "slug": "2026-12-12-upright-adhesion-specimen-failure",
         "date": "2026-12-12",
         "title": "ALB-FAIL-003: upright adhesion specimens fail while flat prints complete",
