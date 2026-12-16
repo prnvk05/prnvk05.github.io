@@ -305,6 +305,44 @@
     "summary": "A small wind-powered surface vessel for autonomous navigation and live onboard video. The first prototype will be tested on sheltered freshwater.",
     "logs": [
       {
+        "slug": "2026-12-15-reinforced-bow-and-hull-fabrication",
+        "date": "2026-12-15",
+        "title": "Reinforced bow halves and additional hull section printed",
+        "category": "Hull fabrication",
+        "status": "Printed",
+        "summary": "Three reinforced shell components are visible, including two pointed bow halves and a likely forward section. Ribs and stringers are formed; localized roughness at intersections and bow tips requires inspection before assembly.",
+        "sections": [
+          [
+            "Fabrication milestone",
+            "The December 15 photograph shows three white hull shell components laid out with their inner surfaces visible: two matching pointed bow halves and one wider, tapered shell section. This is consistent with the V0.5 hull fabrication sequence, but the exact STL revision, side and station of the third piece, actual print orientation, filament and slicer parameters have not been independently confirmed. The current documented machine baseline is the Bambu Lab A1 with a 0.4 mm hardened-steel nozzle and regular PETG as the planned material."
+          ],
+          [
+            "Design context",
+            "The V0.5 fabrication release extends the pointed bow and brace-free sideways printing strategy to twelve hull halves with permanent internal ribs and longitudinal stringers. The nominal hull is 1,200 mm long and 300 mm wide, with a 3.2 mm shell. Contoured transverse backing straps bridge the 200 mm section boundaries. The proposed shared mast–keel mounting cassette, final deck and centerline reinforcement remain separate engineering tasks. These release specifications are design targets, not measurements of the photographed parts."
+          ],
+          [
+            "Visual inspection",
+            "The three components appear substantially formed, with recognizable shell curvature, transverse ribs and longitudinal stringers. Localized rough extrusion and small raised deposits are visible around several rib/stringer intersections, along some edges and near the pointed bow ends. Some regions show changes in surface texture and banding. There is no obvious gross print collapse in the photograph. Overhang or support-interface effects are possible explanations, but the photograph does not establish a root cause or rule out internal voids, cracking or weak interlayer bonding."
+          ],
+          [
+            "Disposition",
+            "Provisional fabrication pass for visual completion only, with localized finishing and further inspection required. Retain all three parts for dry fitting. Remove loose support remnants or raised deposits carefully without thinning the shell or ribs. Inspect suspicious regions under light, measure the mating surfaces and verify alignment against the original CAD. Reject or reprint any part showing through-wall defects, substantial distortion or layer separation. Do not treat this result as a structural acceptance or proof of watertightness."
+          ],
+          [
+            "Assembly preparation",
+            "Dry-fit the two bow halves along the centerline and the next matching section at the transverse joint. Confirm J0200 backing strap fit without forcing the shell. Test the planned PETG-compatible structural adhesive on representative joint coupons, including a water-immersed specimen, before permanent assembly. G/flex 655 has been proposed for evaluation; purchase, use and bond strength are unconfirmed. Keep central hull interfaces accessible until the mast–keel mount is finalized."
+          ],
+          [
+            "Next validation gate",
+            "Record exact part identifiers, mass, settings and dimensions. Verify centerline and transverse seam fit, inspect the exterior and interior surfaces, and continue the fabrication sequence only after the fit is acceptable. Mechanical strength, bonding, leak testing, displacement and self-righting remain pending."
+          ],
+          [
+            "Evidence",
+            "One photograph supplied December 15 was reviewed. It is not embedded in this entry; no dimensional measurements, mechanical tests or confirmed print settings were supplied."
+          ]
+        ]
+      },
+      {
         "slug": "2026-12-13-curved-hull-test-visual-pass",
         "date": "2026-12-13",
         "title": "Curved hull test specimen: provisional visual pass",
