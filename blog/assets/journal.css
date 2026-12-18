@@ -68,3 +68,29 @@ footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:
   .section { padding:2.4rem 0; }
 }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+/* Notebook journal: shared header/footer and comfortable reading measure. */
+.nb-journal .wrap{max-width:var(--nb-width);padding-inline:var(--nb-gutter)}
+.nb-journal .hero{padding:clamp(3rem,6vw,5.5rem) 0}
+.nb-journal .hero h1{max-width:1000px;font-size:clamp(2.4rem,5.6vw,5rem);overflow-wrap:anywhere;letter-spacing:-.04em}
+.nb-journal .hero .stats strong{color:var(--nb-red-on-dark)}
+.nb-journal .hero .stats .mono{color:var(--nb-dim-dark)}
+.nb-journal .section{padding:clamp(2.75rem,5vw,4.5rem) 0;border-bottom:1px solid var(--nb-line)}
+.nb-journal .section:last-child{border-bottom:0}
+.nb-journal .project-card,.nb-journal .card{background:var(--nb-paper);border-color:var(--nb-line);padding:clamp(1.25rem,3vw,2rem)}
+.nb-journal .project-card:hover,.nb-journal .card:hover{border-color:var(--nb-red-text)}
+.nb-journal .heading-row h2{font-size:clamp(1.7rem,3.8vw,3rem);letter-spacing:-.04em}
+.nb-journal .article{max-width:760px;margin:0 auto;padding-block:2.6rem 4rem}
+.nb-journal .article p{color:var(--nb-ink);font-size:1.04rem;line-height:1.85}
+.nb-journal .article h2{font-size:clamp(1.3rem,2.4vw,1.8rem);margin:2.5rem 0 .75rem;line-height:1.3}
+.nb-journal .article h2:first-of-type{margin-top:1.6rem}
+.nb-journal .log-row{padding:1.5rem 0;grid-template-columns:125px minmax(0,1fr) auto}
+.nb-journal .log-row h3{font-size:clamp(1.08rem,2vw,1.35rem)}
+.nb-journal .log-row p{font-size:.94rem}
+.nb-journal .log-row .tag{font:.68rem/1.5 var(--mono);max-width:160px;overflow-wrap:anywhere}
+.nb-journal .note{line-height:1.7}
+.nb-journal .journal-project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.nb-journal .journal-project-grid .project-card{display:flex;flex-direction:column;min-width:0}
+.nb-journal .journal-project-grid .project-card h2{margin:.65rem 0 .4rem}
+.nb-journal .journal-project-grid .project-card .link{margin-top:auto;padding-top:1.1rem}
+@media(max-width:760px){.nb-journal .log-row{grid-template-columns:1fr;gap:.45rem}.nb-journal .journal-project-grid{grid-template-columns:1fr}.nb-journal .hero .intro{font-size:1rem}.nb-journal .article{padding-top:2rem}}
