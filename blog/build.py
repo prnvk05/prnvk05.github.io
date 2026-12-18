@@ -2,6 +2,7 @@
 from html import escape
 from pathlib import Path
 import json
+from notebook_refresh import refresh
 
 ROOT = Path(__file__).resolve().parent
 CONTENT = json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
@@ -32,11 +33,17 @@ def layout(title, description, content, canonical, current="blog"):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;family=Syne:wght@400;600;700;800&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/blog/assets/journal.css">
+<link rel="stylesheet" href="/assets/notebook.css">
 </head>
-<body>
-<nav aria-label="Main navigation"><div class="nav-inner"><a class="logo" href="/" aria-label="Pranav Kanuparthi home">PK_</a><div class="nav-links"><a href="/">Home</a><a href="/about/">About</a><a href="/work/">Projects</a><a href="/blog/" aria-current="page">Journal</a><a href="/research/">Research</a><a href="/contact/">Contact</a><a href="https://drive.google.com/file/d/1uS7PuvZ6ZcvtGFDEi8jyIaxUTA9T_DV6/view" target="_blank" rel="noopener noreferrer">Resume ↗</a></div></div></nav>
-<main>{content}</main>
-<footer><div class="wrap"><span>© 2026 Pranav Kanuparthi</span><span>Machine learning · Robotics · Engineering notes</span></div></footer>
+<body class="nb-page nb-journal">
+<a class="nb-skip" href="#main-content">Skip to content</a>
+<header class="nb-masthead"><div class="nb-shell nb-header-inner">
+<a class="nb-brand" href="/" aria-label="Pranav Kanuparthi home"><span class="nb-brand-mark">PK_</span><span class="nb-brand-text">Pranav Kanuparthi</span></a>
+<nav class="nb-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/about/">About</a><a href="/work/">Projects</a><a href="/blog/" aria-current="page">Journal</a><a href="/research/">Research</a><a href="/contact/">Contact</a></nav>
+<a class="nb-resume" href="https://drive.google.com/file/d/1uS7PuvZ6ZcvtGFDEi8jyIaxUTA9T_DV6/view" target="_blank" rel="noopener noreferrer">Résumé ↗</a>
+</div></header>
+<main id="main-content">{content}</main>
+<footer class="nb-footer"><div class="nb-shell nb-footer-inner"><div><a class="nb-brand-mark" href="/">PK_</a><p>Pranav Kanuparthi · Engineering notebook</p><p class="nb-footer-note">Pittsburgh, PA · © 2026</p></div><div class="nb-footer-links"><a href="/blog/">Journal</a><a href="/contact/">Contact</a><a href="https://github.com/prnvk05" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/pranavkanuparthi/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div></footer>
 </body>
 </html>
 """
@@ -114,7 +121,7 @@ def main():
     cards = "".join(article_card(item) for item in ARTICLES)
     combined = [(item, log_row) for item in LOGS] + [(item, albatross_log_row) for item in A["logs"]]
     latest = "".join(render(item) for item, render in sorted(combined, key=lambda entry: entry[0]["date"], reverse=True)[:3])
-    home = hero("Engineering notes", "Engineering journal", "Notes on ML systems, hardware prototypes, and the decisions behind them. I record experiments, results, problems, and next steps.") + f'<div class="wrap"><section class="section"><p class="kicker">Project journal / 01</p><a class="project-card" href="{STINGRAY}"><div class="meta"><span class="tag">Active prototype</span> Underwater robotics</div><h2>Stingray</h2><p>An early-stage underwater robot prototype. The journal covers mechanical design, print trials, planned electronics, and testing as the work progresses.</p><span class="link">Explore the journal ↗</span></a><p class="kicker" style="margin-top:2rem">Project journal / 02</p>{albatross_card()}</section><section class="section"><div class="heading-row"><h2>Technical articles</h2></div><div class="grid">{cards}</div></section><section class="section"><div class="heading-row"><h2>Recent project updates</h2></div><div class="archive">{latest}</div></section></div>'
+    home = hero("Engineering notes", "Engineering journal", "Notes on ML systems, hardware prototypes, and the decisions behind them. I record experiments, results, problems, and next steps.") + f'<div class="wrap"><section class="section"><div class="heading-row"><h2>Project notebooks</h2><span class="mono">02 independent builds</span></div><div class="journal-project-grid"><a class="project-card" href="{STINGRAY}"><div class="meta"><span class="tag">Active prototype</span> Underwater robotics</div><h2>Stingray</h2><p>An early-stage underwater robot prototype. The journal covers mechanical design, print trials, planned electronics, and testing as the work progresses.</p><span class="link">Explore the journal ↗</span></a>{albatross_card()}</div></section><section class="section"><div class="heading-row"><h2>Technical articles</h2></div><div class="grid">{cards}</div></section><section class="section"><div class="heading-row"><h2>Recent project updates</h2></div><div class="archive">{latest}</div></section></div>'
     write(BASE, layout("Engineering journal", "Project notes, technical articles, and engineering logs.", home, BASE))
     stats = f'<div class="stats"><div><strong>{len(LOGS):02d}</strong><span class="mono">Activity logs</span></div><div><strong>01</strong><span class="mono">Active prototype</span></div><div><strong>R&amp;D</strong><span class="mono">Current stage</span></div></div>'
     journal = hero("Project journal / 01 · Underwater robotics", "Stingray.", "I'm building a modular, stingray-inspired ROV. The current focus is mechanical prototyping; electronics integration and underwater trials are later steps. This journal records the work as it develops.", stats) + f'<div class="wrap"><section class="section"><div class="heading-row"><h2>Development timeline</h2><span class="mono">Newest first</span></div><div class="note">Mechanical prototyping is underway. Photos show manufacturing progress, not underwater performance. Retrospective notes are identified, and observations are separated from possible explanations.</div><div class="archive">{"".join(log_row(item) for item in LOGS)}</div></section><section class="section"><div class="heading-row"><h2>Design and technical notes</h2><a class="link" href="{BASE}">All articles ↗</a></div><div class="grid">{cards}</div></section></div>'
@@ -124,6 +131,7 @@ def main():
     for item in LOGS:
         post(item, True)
     build_albatross()
+    refresh(CONTENT)
     print(f"Built {len(ARTICLES)} technical articles and {len(LOGS)} development logs.")
 
 if __name__ == "__main__":

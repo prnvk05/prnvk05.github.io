@@ -153,3 +153,39 @@ body.nb-page {
 }
 @media(max-width:400px){.nb-page .nb-brand-text{font-size:.76rem}.nb-page .nb-nav{gap:.5rem .85rem}.nb-page .nb-nav a{font-size:.68rem}.nb-page .nb-header-inner{gap:.6rem}.nb-page .nb-resume{font-size:.67rem}}
 @media(prefers-reduced-motion:reduce){.nb-page *{scroll-behavior:auto!important;animation-duration:0s!important;transition-duration:0s!important}}
+
+/* Editorial contrast: carbon-black surfaces, ivory type and vermilion accents. */
+body.nb-page{--nb-carbon:#121313;--nb-carbon-panel:#1d1e1e;--nb-on-dark:#f5f2ed;--nb-dim-dark:#c4c0b9;--nb-dark-line:#3b3d3c;--nb-red-on-dark:#ff725a;--nb-blue-on-dark:#88c9f5}
+.nb-page .nb-masthead,.nb-page .nb-footer{background:var(--nb-carbon);border-color:var(--nb-dark-line);color:var(--nb-dim-dark)}
+.nb-page .nb-brand-mark,.nb-page .nb-nav a[aria-current="page"]{color:var(--nb-red-on-dark)}
+.nb-page .nb-brand-text,.nb-page .nb-footer-links a{color:var(--nb-on-dark)}
+.nb-page .nb-nav a,.nb-page .nb-resume,.nb-page .nb-footer-note{color:var(--nb-dim-dark)}
+.nb-page .nb-nav a:hover,.nb-page .nb-resume:hover,.nb-page .nb-footer-links a:hover{color:var(--nb-red-on-dark)}
+.nb-page .nb-resume{border-color:var(--nb-dark-line)}
+.nb-page #hero.nb-home-hero,.nb-page #hero.nb-subhero,.nb-page.nb-journal .hero{background-color:var(--nb-carbon);background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:24px 24px;color:var(--nb-on-dark);border-color:var(--nb-dark-line)}
+.nb-page .nb-intro-copy h1,.nb-page .nb-subhero h1,.nb-page.nb-journal .hero h1{color:var(--nb-on-dark)}
+.nb-page .nb-intro-copy h1 span,.nb-page .nb-subhero h1 span{color:var(--nb-red)}
+.nb-page .nb-home-hero .nb-kicker,.nb-page .nb-subhero .nb-kicker,.nb-page.nb-journal .hero .kicker{color:var(--nb-blue-on-dark)}
+.nb-page .nb-intro-deck,.nb-page .nb-subhero p:last-child,.nb-page.nb-journal .hero .intro{color:var(--nb-dim-dark)}
+.nb-page .nb-home-hero .nb-text-link{color:var(--nb-red-on-dark)}
+.nb-page .nb-index{background:var(--nb-carbon-panel);border-bottom-color:var(--nb-dark-line)}
+.nb-page .nb-index-top,.nb-page .nb-index a{border-color:var(--nb-dark-line)}
+.nb-page .nb-index .nb-mono,.nb-page .nb-index small{color:var(--nb-dim-dark)}
+.nb-page .nb-index a{color:var(--nb-on-dark)}
+.nb-page .nb-index a:hover{background:#292b2b}
+.nb-page .nb-index a>span{color:var(--nb-red-on-dark)}
+.nb-page .nb-button{background:#bd250b;color:#fff}
+.nb-page .nb-button:hover{background:#a51e08}
+.nb-page .nb-build-cover.nb-concept{background-color:var(--nb-carbon-panel);background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px)}
+.nb-page .nb-concept .nb-mono{color:var(--nb-dim-dark)}
+.nb-page .nb-concept strong{color:var(--nb-red-on-dark)}
+.nb-page #journal-preview{background:var(--nb-carbon);color:var(--nb-on-dark);border-color:var(--nb-dark-line)}
+.nb-page #journal-preview h2,.nb-page #journal-preview .nb-log-row h3{color:var(--nb-on-dark)}
+.nb-page #journal-preview .nb-kicker{color:var(--nb-blue-on-dark)}
+.nb-page #journal-preview .nb-section-deck,.nb-page #journal-preview .nb-mono,.nb-page #journal-preview .nb-log-date,.nb-page #journal-preview .nb-log-row p{color:var(--nb-dim-dark)}
+.nb-page #journal-preview .nb-timeline,.nb-page #journal-preview .nb-log-row{border-color:var(--nb-dark-line)}
+.nb-page #journal-preview .nb-text-link,.nb-page #journal-preview .nb-log-arrow,.nb-page #journal-preview .nb-log-row:hover h3{color:var(--nb-red-on-dark)}
+.nb-page #journal-preview .nb-status{background:var(--nb-carbon-panel);border-color:var(--nb-dark-line);color:var(--nb-blue-on-dark)}
+.nb-page #journal-preview .nb-status--failed{color:#ffb4a6;border-color:#82463a;background:#342320}
+.nb-page .nb-masthead a:focus-visible,.nb-page #hero a:focus-visible,.nb-page #journal-preview a:focus-visible,.nb-page .nb-footer a:focus-visible{outline-color:var(--nb-blue-on-dark)}
+@media(max-width:760px){.nb-page .nb-nav{border-top-color:var(--nb-dark-line)}}
