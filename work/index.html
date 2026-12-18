@@ -3,118 +3,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Selected Work — Pranav Kanuparthi</title>
+<title>Projects — Pranav Kanuparthi</title>
 <meta name="description" content="Selected projects in machine learning, sensing, industrial AI, and underwater robotics.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/notebook.css">
 <link rel="canonical" href="https://pranavkanuparthi.com/work/">
 </head>
-<body>
-
-<!-- NAV -->
-<nav aria-label="Main navigation">
-<a href="/" class="nav-logo">PK_</a>
-<ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/work/" aria-current="page">Projects</a></li><li><a href="/blog/">Journal</a></li><li><a href="/research/">Research</a></li><li><a href="/contact/">Contact</a></li></ul>
-<div class="nav-right"><a href="https://drive.google.com/file/d/1uS7PuvZ6ZcvtGFDEi8jyIaxUTA9T_DV6/view" target="_blank" rel="noopener noreferrer" class="nav-resume">Resume ↗</a><button class="nav-hamburger" id="hamburger" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button></div></nav>
-<nav class="nav-drawer" id="navDrawer" aria-label="Mobile navigation"><a href="/" onclick="closeDrawer()">Home</a><a href="/about/" onclick="closeDrawer()">About</a><a href="/work/" aria-current="page" onclick="closeDrawer()">Projects</a><a href="/blog/" onclick="closeDrawer()">Journal</a><a href="/research/" onclick="closeDrawer()">Research</a><a href="/contact/" onclick="closeDrawer()">Contact</a><a href="https://drive.google.com/file/d/1uS7PuvZ6ZcvtGFDEi8jyIaxUTA9T_DV6/view" target="_blank" rel="noopener noreferrer">Resume ↗</a></nav>
-<!-- HERO -->
-<section id="hero" class="subpage-hero"><div class="hero-label">Independent builds · Professional work · Research</div><h1 class="hero-name">Projects.</h1><p class="hero-desc">A curated record of projects and systems. Explore current development, professional work, and research prototypes by category.</p></section><hr class="divider"><div class="project-toc-wrap"><nav class="project-toc" aria-label="Project categories"><a href="#independent-builds"><span>01</span> Independent builds</a><a href="#case-studies"><span>02</span> Professional systems</a><a href="#prototypes"><span>03</span> Research prototypes</a></nav></div><section id="independent-builds" style="background:var(--dark)"><div class="section-inner">
-<div class="section-label" data-num="00">01 / Independent builds</div><h2 class="section-title">Current projects</h2><p class="section-lead">Two independent projects at different stages. Follow the journal for development updates, design decisions, and test results.</p>
-<div class="catalog-grid"><article class="catalog-card" data-project="stingray">
-<div class="catalog-media catalog-media--photo"><img src="/blog/assets/2026-11-30-petg-cf-wing-progress.webp" width="900" height="1200" loading="lazy" alt="Three PETG-CF Stingray wing sections produced during prototyping"></div>
-<div class="catalog-card-body">
-<div class="catalog-card-meta"><span>Underwater robotics</span><span class="catalog-stage">Prototype in progress</span></div>
-<h4><a class="catalog-name-link" href="/blog/stingray/">Stingray</a></h4>
-<p>A modular underwater robot. Current work focuses on printed wing sections, assembly and repeatability; electronics integration and water trials are still ahead.</p>
-<div class="catalog-activity"><span class="catalog-activity-label">Latest activity · Fabrication</span><a href="/blog/stingray/2026-11-30-petg-cf-wing-print-improvements/" class="catalog-activity-title">Wing and body development<span aria-hidden="true"> ↗</span></a><span class="catalog-activity-detail">PETG-CF wing print quality and mechanical assembly</span></div>
-<div class="catalog-card-foot"><span>Fabrication · PETG / PETG-CF</span><a class="catalog-action" href="/blog/stingray/">Project journal ↗</a></div>
-</div>
-</article>
-<article class="catalog-card" data-project="albatross">
-<div class="catalog-media catalog-media--concept" aria-label="Albatross concept, no prototype image available"><span class="catalog-concept-overline">AUTONOMOUS SURFACE VESSEL / V1</span><span class="catalog-concept-mark" aria-hidden="true">A / 01</span><span class="catalog-concept-foot">DESIGN BASELINE · NO HARDWARE TESTS</span></div>
-<div class="catalog-card-body">
-<div class="catalog-card-meta"><span>Autonomous sailing</span><span class="catalog-stage">Concept / not yet built</span></div>
-<h4><a class="catalog-name-link" href="/blog/albatross/">Albatross</a></h4>
-<p>A small wind-powered sailboat proposed for supervised waypoint navigation and onboard video. Hull dimensions, energy budget and integration remain at the planning stage.</p>
-<div class="catalog-activity"><span class="catalog-activity-label">Latest activity · Design</span><a href="/blog/albatross/v1-design-baseline/" class="catalog-activity-title">V1 design and solar-power planning<span aria-hidden="true"> ↗</span></a><span class="catalog-activity-detail">Design constraints, power assumptions, and validation plan</span></div>
-<div class="catalog-card-foot"><span>Navigation · Video · Power planning</span><a class="catalog-action" href="/blog/albatross/">Project journal ↗</a></div>
-</div>
-</article></div>
-</div></section><hr class="divider">
-<section id="case-studies"><div class="section-inner"><div class="section-label" data-num="01">02 / Professional work</div><h2 class="section-title">Professional systems</h2><p class="section-lead">Selected work from roles at TDK SensEI and Wellnesys. These summaries focus on system purpose and my contribution rather than reproducing a résumé.</p>
+<body class="nb-page">
+<a class="nb-skip" href="#main-content">Skip to content</a>
+<header class="nb-masthead"><div class="nb-shell nb-header-inner">
+<a class="nb-brand" href="/" aria-label="Pranav Kanuparthi home"><span class="nb-brand-mark">PK_</span><span class="nb-brand-text">Pranav Kanuparthi</span></a>
+<nav class="nb-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/about/">About</a><a href="/work/" aria-current="page">Projects</a><a href="/blog/">Journal</a><a href="/research/">Research</a><a href="/contact/">Contact</a></nav>
+<a class="nb-resume" href="https://drive.google.com/file/d/1uS7PuvZ6ZcvtGFDEi8jyIaxUTA9T_DV6/view" target="_blank" rel="noopener noreferrer">Résumé ↗</a>
+</div></header>
+<main id="main-content">
+<section id="hero" class="nb-subhero"><div class="nb-shell"><p class="nb-kicker">Project directory / 01—03</p><h1>Projects<span>.</span></h1><p>Independent builds, professional systems, and research prototypes.</p></div></section>
+<div class="nb-project-index"><div class="nb-shell"><a href="#independent-builds">01 / Independent builds ↘</a><a href="#case-studies">02 / Professional systems ↘</a><a href="#prototypes">03 / Research prototypes ↘</a></div></div>
+<section id="independent-builds" class="nb-section"><div class="nb-shell"><div class="nb-heading"><div><p class="nb-kicker">01 / Current development</p><h2>On the workbench.</h2></div><a class="nb-text-link" href="/blog/">Engineering journal ↗</a></div><p class="nb-section-deck">Follow each project's documented stage, latest activity, and development timeline.</p><!-- NOTEBOOK_PROJECTS_START -->
+<div class="nb-build-grid"><article class="nb-build" data-project="stingray">
+<figure class="nb-build-cover"><img src="/blog/assets/2026-11-30-petg-cf-wing-progress.webp" alt="Three dark PETG-CF wing sections on a wood floor, with smoother upper and middle panels and a visibly rougher lower panel" loading="lazy" decoding="async"><figcaption>Build evidence / Stingray</figcaption></figure>
+<div class="nb-build-body"><div class="nb-card-meta"><span>01 / Underwater robotics</span><span class="nb-stage">Mechanical prototyping</span></div>
+<h3><a href="/blog/stingray/">Stingray</a></h3><p>A modular underwater robot for exploring marine environments. Printed wing sections and assembly are in development; electronics integration and water trials are still ahead.</p>
+<div class="nb-build-latest"><span class="nb-mono">Latest recorded activity · <time datetime="2026-11-30">2026-11-30</time></span><a href="/blog/stingray/2026-11-30-petg-cf-wing-print-improvements/">PETG-CF wing prints: better surface finish <span aria-hidden="true">↗</span></a><span class="nb-status">Improvement</span></div>
+<a class="nb-text-link nb-build-link" href="/blog/stingray/">Project notebook <span aria-hidden="true">↗</span></a></div></article>
+<article class="nb-build" data-project="albatross">
+<div class="nb-build-cover nb-concept"><span class="nb-mono">AUTONOMOUS SURFACE VESSEL / V1</span><strong aria-hidden="true">A / 02</strong><span class="nb-mono">PROJECT FILE · Fabrication</span></div>
+<div class="nb-build-body"><div class="nb-card-meta"><span>02 / Autonomous sailing</span><span class="nb-stage">Fabrication</span></div>
+<h3><a href="/blog/albatross/">Albatross</a></h3><p>A small wind-powered surface vessel for autonomous navigation and live onboard video. The first prototype will be tested on sheltered freshwater.</p>
+<div class="nb-build-latest"><span class="nb-mono">Latest recorded activity · <time datetime="2026-12-15">2026-12-15</time></span><a href="/blog/albatross/2026-12-15-reinforced-bow-and-hull-fabrication/">Reinforced bow halves and additional hull section printed <span aria-hidden="true">↗</span></a><span class="nb-status">Printed</span></div>
+<a class="nb-text-link nb-build-link" href="/blog/albatross/">Project notebook <span aria-hidden="true">↗</span></a></div></article></div>
+<!-- NOTEBOOK_PROJECTS_END --></div></section>
+<section id="case-studies"><div class="section-inner"><div class="section-label" data-num="01">Professional work</div><h2 class="section-title">Professional systems</h2><p class="section-lead">Selected systems from TDK SensEI and Wellnesys, with the purpose and my contributions.</p>
 <article class="work-case" id="industrial-ml"><div class="work-meta">01 / Professional system<br>TDK SensEI</div><div class="work-case-content"><h3>Industrial diagnostics systems</h3><p class="case-summary">Machine learning for monitoring industrial equipment and supporting fault analysis, including rotating machinery.</p><dl class="case-facts"><div><dt>Role</dt><dd>Senior Machine Learning Engineer &amp; Tech Lead</dd></div><div><dt>Work</dt><dd><ul><li>Technical design and architecture for ML products, data pipelines, and deployment.</li><li>Designed a three-agent diagnostic system with AWS Bedrock, LangChain, and LangGraph.</li><li>Coordinate work across engineering teams and support ML engineers.</li></ul></dd></div></dl><p class="section-cta"><a href="/research/" class="text-link">Related research &amp; talks ↗</a></p></div></article>
 <article class="work-case" id="yogifi"><div class="work-meta">02 / Professional system<br>Wellnesys</div><div class="work-case-content"><h3>YogiFi</h3><p class="case-summary">A smart yoga mat using pressure-sensor data and machine learning to classify posture and provide feedback.</p><dl class="case-facts"><div><dt>Role</dt><dd>Co-founder</dd></div><div><dt>Work</dt><dd><ul><li>Pressure-matrix data processing and CNN model development.</li><li>Product prototyping and technical direction for a cross-functional team.</li><li>Related sensing and posture-monitoring patent work; CES Innovation Award.</li></ul></dd></div></dl><p class="section-cta"><a href="/research/" class="text-link">Related research &amp; talks ↗</a></p></div></article>
-</div></section><hr class="divider">
-<section id="prototypes" style="background:var(--dark)"><div class="section-inner"><div class="section-label" data-num="02">03 / Research</div><h2 class="section-title">Research prototypes</h2><p class="section-lead">Smaller projects in sensor processing, computer vision, ML security, and recommendation systems. Links open the original project material.</p><div class="research-grid"><a class="research-card" href="https://github.com/prnvk05/CMU-17722-Project-Breatheright" target="_blank" rel="noopener noreferrer"><div class="research-card-top"><span>P / 01 / Research project</span><span aria-hidden="true">↗</span></div><h3>Breathe-right</h3><p>Prototype for continuous respiratory monitoring using pulse-oximeter data, with an emphasis on local processing.</p><div class="research-card-footer"><span>Signal processing · Edge ML</span><span>View project ↗</span></div></a>
+</div></section>
+<section id="prototypes" class="nb-section--panel"><div class="section-inner"><div class="section-label" data-num="02">Research</div><h2 class="section-title">Research prototypes</h2><p class="section-lead">Smaller projects in sensor processing, computer vision, ML security, and recommendation systems. Links open the original project material.</p><div class="research-grid"><a class="research-card" href="https://github.com/prnvk05/CMU-17722-Project-Breatheright" target="_blank" rel="noopener noreferrer"><div class="research-card-top"><span>P / 01 / Research project</span><span aria-hidden="true">↗</span></div><h3>Breathe-right</h3><p>Prototype for continuous respiratory monitoring using pulse-oximeter data, with an emphasis on local processing.</p><div class="research-card-footer"><span>Signal processing · Edge ML</span><span>View project ↗</span></div></a>
 <a class="research-card" href="https://github.com/CMU-RPCS-21/motor-sensors" target="_blank" rel="noopener noreferrer"><div class="research-card-top"><span>P / 02 / Research project</span><span aria-hidden="true">↗</span></div><h3>Guardian</h3><p>Research prototype exploring camera-based gait analysis for movement changes associated with Huntington's disease.</p><div class="research-card-footer"><span>Computer vision · Movement analysis</span><span>View project ↗</span></div></a>
 <a class="research-card" href="https://github.com/prnvk05/Adversarial-attacks-DNN-18786" target="_blank" rel="noopener noreferrer"><div class="research-card-top"><span>P / 03 / Research project</span><span aria-hidden="true">↗</span></div><h3>Neural Network Defense</h3><p>Studied a three-stage defense approach for image classifiers under adversarial attack, including experiments with ResNet-32.</p><div class="research-card-footer"><span>ML security · PyTorch</span><span>View project ↗</span></div></a>
-<a class="research-card" href="https://drive.google.com/file/d/1UrOMwDoZVbhE8t5nRKiBdgVKusVuB-Wq/view" target="_blank" rel="noopener noreferrer"><div class="research-card-top"><span>P / 04 / Research project</span><span aria-hidden="true">↗</span></div><h3>Related Rhythms</h3><p>Designed a distributed recommendation pipeline, from audio-feature ingestion to ranked results.</p><div class="research-card-footer"><span>Distributed ML · Recommendation systems</span><span>View project ↗</span></div></a></div></div></section><hr class="divider">
-<section id="more" style="background:var(--dark)"><div class="section-inner"><div class="section-label" data-num="03">More</div><h2 class="section-title">Continue exploring</h2><p class="section-lead">For experiments and development decisions, read the journal. For a chronological career history, the résumé remains available separately.</p><div class="link-group"><a href="/blog/" class="btn-primary">Engineering Journal</a><a href="https://drive.google.com/file/d/1uS7PuvZ6ZcvtGFDEi8jyIaxUTA9T_DV6/view" target="_blank" rel="noopener noreferrer" class="btn-secondary">Resume ↗</a></div></div></section><hr class="divider">
-<!-- CUSTOM CURSOR -->
-<div id="cursor">
-  <div class="cursor-cross"></div>
-  <span class="cursor-coords" id="cursorCoords">0, 0</span>
-</div>
+<a class="research-card" href="https://drive.google.com/file/d/1UrOMwDoZVbhE8t5nRKiBdgVKusVuB-Wq/view" target="_blank" rel="noopener noreferrer"><div class="research-card-top"><span>P / 04 / Research project</span><span aria-hidden="true">↗</span></div><h3>Related Rhythms</h3><p>Designed a distributed recommendation pipeline, from audio-feature ingestion to ranked results.</p><div class="research-card-footer"><span>Distributed ML · Recommendation systems</span><span>View project ↗</span></div></a></div></div></section>
+<section id="more" class="nb-section nb-section--panel"><div class="nb-shell nb-heading"><div><p class="nb-kicker">Further reading</p><h2>Continue exploring.</h2><p class="nb-section-deck">Technical articles and experiments live in the journal. Research and intellectual property have their own archive.</p></div><div class="nb-actions"><a class="nb-button" href="/blog/">Journal ↗</a><a class="nb-text-link" href="/research/">Research ↗</a></div></div></section>
+</main>
+<footer class="nb-footer"><div class="nb-shell nb-footer-inner"><div><a class="nb-brand-mark" href="/">PK_</a><p>Pranav Kanuparthi · Engineering notebook</p><p class="nb-footer-note">Pittsburgh, PA · © 2026</p></div><div class="nb-footer-links"><a href="/blog/">Journal</a><a href="/contact/">Contact</a><a href="https://github.com/prnvk05" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/pranavkanuparthi/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div></footer>
 
-<!-- FOOTER -->
-<footer>
-  <span class="footer-copy">© 2026 Pranav Kanuparthi · Pittsburgh, PA</span>
-  <span class="footer-mark">Machine Learning Engineer · Tech Lead</span>
-</footer>
+<script src="/assets/notebook.js" defer></script>
 
-<script>
-  // Hamburger menu
-  const hamburger = document.getElementById('hamburger');
-  const navDrawer = document.getElementById('navDrawer');
-  hamburger.addEventListener('click', () => {
-    const open = navDrawer.classList.toggle('open');
-    hamburger.classList.toggle('open', open);
-    hamburger.setAttribute('aria-expanded', String(open));
-  });
-  function closeDrawer() {
-    navDrawer.classList.remove('open');
-    hamburger.classList.remove('open');
-    hamburger.setAttribute('aria-expanded', 'false');
-  }
-  document.addEventListener('click', (e) => {
-    if (!hamburger.contains(e.target) && !navDrawer.contains(e.target)) closeDrawer();
-  });
-
-  // Email obfuscation
-  const _eu = 'pranavkanuparthi', _ed = 'gmail.com';
-  document.querySelectorAll('[data-email]').forEach(el => {
-    el.href = 'mailto:' + _eu + '@' + _ed;
-  });
-
-  // Scroll fade-up animation
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) entry.target.classList.add('visible');
-    });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-
-  // Active nav highlight
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-links a');
-  window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
-    navLinks.forEach(a => {
-      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--amber)' : '';
-    });
-  });
-
-  // Custom cursor
-  const cursorEl = document.getElementById('cursor');
-  const coordsEl = document.getElementById('cursorCoords');
-  document.addEventListener('mousemove', (e) => {
-    cursorEl.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
-    coordsEl.textContent = e.clientX + ', ' + e.clientY;
-    cursorEl.classList.add('active');
-  });
-</script>
 </body>
 </html>
