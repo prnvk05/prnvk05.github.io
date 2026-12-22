@@ -338,8 +338,15 @@
           ],
           [
             "Evidence and disposition",
-            "One photograph was reviewed. Shell fabrication is complete by builder report; assembly, joiner completion, structural acceptance, watertightness and water trials are pending or unconfirmed. The photo is not embedded in this entry."
+            "One photograph was reviewed. Shell fabrication is complete by builder report; assembly, joiner completion, structural acceptance, watertightness and water trials are pending or unconfirmed. The cropped photograph below documents the completed shell set before assembly."
           ]
+        ],
+        "photos": [
+          {
+            "file": "2026-12-21-albatross-hull-parts.webp",
+            "alt": "All twelve white reinforced Albatross hull shell halves laid out in two rows, stern at left and pointed bow at right",
+            "caption": "December 21, 2026: all twelve V0.5 shell components printed and laid out before dry fitting and assembly."
+          }
         ]
       },
       {

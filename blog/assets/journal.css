@@ -94,3 +94,9 @@ footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:
 .nb-journal .journal-project-grid .project-card h2{margin:.65rem 0 .4rem}
 .nb-journal .journal-project-grid .project-card .link{margin-top:auto;padding-top:1.1rem}
 @media(max-width:760px){.nb-journal .log-row{grid-template-columns:1fr;gap:.45rem}.nb-journal .journal-project-grid{grid-template-columns:1fr}.nb-journal .hero .intro{font-size:1rem}.nb-journal .article{padding-top:2rem}}
+
+/* Journal media and long text must not exceed the article column. */
+.nb-journal .log-row>div,.nb-journal .article,.nb-journal .card,.nb-journal .project-card{min-width:0;overflow-wrap:anywhere}
+.nb-journal .photos:has(>figure:only-child){grid-template-columns:minmax(0,1fr)}
+.nb-journal .photos figure{min-width:0;margin:0}
+.nb-journal .photos img{max-width:100%;height:auto}
