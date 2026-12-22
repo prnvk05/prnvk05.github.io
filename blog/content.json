@@ -301,9 +301,47 @@
     "slug": "albatross",
     "name": "Albatross",
     "category": "Autonomous sailing",
-    "status": "Fabrication",
+    "status": "Assembly preparation",
     "summary": "A small wind-powered surface vessel for autonomous navigation and live onboard video. The first prototype will be tested on sheltered freshwater.",
     "logs": [
+      {
+        "slug": "2026-12-21-complete-hull-shell-fabrication",
+        "date": "2026-12-21",
+        "title": "V0.5 hull shell fabrication complete: all twelve components",
+        "category": "Hull fabrication",
+        "status": "Printed",
+        "summary": "All twelve reinforced hull shell components have been printed. Six matching pairs are laid out from pointed bow to stern, marking the transition from shell fabrication to dry fitting and assembly.",
+        "sections": [
+          [
+            "Milestone",
+            "On December 21, 2026, the builder reported that all hull components were built. The supplied photograph shows twelve white reinforced shell halves arranged as two rows of six, with the pointed bow at the right and stern at the left. This completes the twelve-part V0.5 shell printing milestone, not the complete vessel."
+          ],
+          [
+            "Design and manufacturing baseline",
+            "The V0.5 release uses a nominal 1,200 mm length, 300 mm beam and 3.2 mm shell, with permanent transverse ribs and longitudinal stringers. Its planned process is brace-free sideways printing using regular PETG on the Bambu Lab A1 with a 0.4 mm hardened-steel nozzle. These are documented targets; exact print settings, mass, material consumption, duration and dimensions for this batch have not been supplied."
+          ],
+          [
+            "Visual inspection",
+            "The photograph shows recognizable bow, midship and stern geometry and formed internal reinforcement across the shell set. Localized roughness, raised material and uneven edge finish are visible. Gaps between laid-out components do not by themselves establish dimensional errors; the pieces are not shown clamped in assembled three-dimensional geometry. No gross print collapse is apparent. Internal bonding, dimensional accuracy, hidden defects and strength cannot be established from the photograph."
+          ],
+          [
+            "Progress relative to earlier trials",
+            "This follows upright specimen failures, the printer heating assembly replacement and maintenance, flat and curved specimen trials, and the December 15 three-component fabrication report. The complete set is encouraging evidence of manufacturing progress, not proof of the root cause of earlier failures or structural acceptance."
+          ],
+          [
+            "Assembly plan",
+            "Label and weigh each shell half, inspect both surfaces and dry-fit all six pairs. Verify longitudinal and centerline seams and the ten contoured transverse backing straps J0200 through J1000 (port and starboard at each station). Check each joint without forcing or distorting shells. Evaluate the proposed G/flex 655 or other PETG-compatible structural adhesive using representative dry and water-conditioned coupons before bonding. Design and test continuous centerline reinforcement; the backing straps alone do not address that seam."
+          ],
+          [
+            "Integration and validation gates",
+            "Keep Sections 03 and 04 accessible until the shared mast–keel spine, reinforced mounting cassette and waterproof penetration are engineered. Finalize deck, hatch, electronics and solar mounting after measuring the mass budget. Conduct supervised leak, flotation and stability tests before installing live electronics or attempting sailing; verify ballast attachment separately. The proposed 350 mm keel and 2 kg ballast remain provisional, and passive self-righting is unverified."
+          ],
+          [
+            "Evidence and disposition",
+            "One photograph was reviewed. Shell fabrication is complete by builder report; assembly, joiner completion, structural acceptance, watertightness and water trials are pending or unconfirmed. The photo is not embedded in this entry."
+          ]
+        ]
+      },
       {
         "slug": "2026-12-15-reinforced-bow-and-hull-fabrication",
         "date": "2026-12-15",
