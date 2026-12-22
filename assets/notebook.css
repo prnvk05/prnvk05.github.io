@@ -189,3 +189,20 @@ body.nb-page{--nb-carbon:#121313;--nb-carbon-panel:#1d1e1e;--nb-on-dark:#f5f2ed;
 .nb-page #journal-preview .nb-status--failed{color:#ffb4a6;border-color:#82463a;background:#342320}
 .nb-page .nb-masthead a:focus-visible,.nb-page #hero a:focus-visible,.nb-page #journal-preview a:focus-visible,.nb-page .nb-footer a:focus-visible{outline-color:var(--nb-blue-on-dark)}
 @media(max-width:760px){.nb-page .nb-nav{border-top-color:var(--nb-dark-line)}}
+
+/* Desktop and responsive containment: keep wide headings, cards and media inside their tracks. */
+.nb-page .nb-intro-copy,.nb-page .nb-index,.nb-page .nb-heading>div,.nb-page .nb-build-body,.nb-page .nb-log-row>div,.nb-page .work-case-content,.nb-page .nb-contact-grid>*{min-width:0}
+.nb-page .nb-intro-copy h1,.nb-page .nb-subhero h1,.nb-page .nb-heading h2,.nb-page .nb-build-latest>a,.nb-page .nb-log-row h3{overflow-wrap:anywhere}
+.nb-page .nb-nav{min-width:0}
+.nb-page .nb-resume{flex-shrink:0}
+.nb-page .nb-build[data-project="albatross"] .nb-build-cover{background:#22201e}
+.nb-page .nb-build[data-project="albatross"] .nb-build-cover img{object-fit:contain;object-position:center}
+.nb-page .nb-build[data-project="albatross"] .nb-build-cover figcaption{background:#161616;color:#fff}
+.nb-page .nb-contact-grid .contact-link-value,.nb-page .nb-record-list .patent-title,.nb-page .nb-record-list .patent-num{min-width:0;overflow-wrap:anywhere}
+.nb-page .nb-record-list .patent-item>*{min-width:0}
+.nb-page .interest-tile--text{color:var(--nb-ink)}
+.nb-page .interest-tile--text .interest-tile-description{color:var(--nb-muted)}
+.nb-page .interest-tile--text .interest-tile-meta{color:var(--nb-blue)}
+@media(min-width:901px){.nb-page .nb-intro-copy{container-type:inline-size}.nb-page .nb-intro-copy h1{font-size:clamp(2.6rem,6vw,5.5rem);font-size:clamp(2.6rem,12.4cqi,5.5rem)}}
+@media(min-width:761px) and (max-width:900px){.nb-page .nb-intro-grid{grid-template-columns:1fr;align-items:start;gap:2rem}.nb-page .nb-intro-copy h1{font-size:clamp(3rem,8.8vw,5.5rem)}}
+@media(max-width:400px){.nb-page .nb-brand{min-width:0}.nb-page .nb-brand-text{overflow-wrap:anywhere}.nb-page .nb-header-inner{grid-template-columns:minmax(0,1fr) auto}}
